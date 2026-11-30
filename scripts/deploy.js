@@ -1,0 +1,116 @@
+const { execSync } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+
+const repoRoot = "C:\\dev\\repos\\alanwoodyard-garden";
+const vaultPath = "C:\\dev\\vaults\\stax-digital-garden";
+const publishedDir = path.join(vaultPath, "03 Published");
+const distDir = path.join(repoRoot, "dist");
+const compilerBin = path.join(repoRoot, "target", "release", "bosun-garden.exe");
+
+console.log(">>> [1/4] Preparing dist directory...");
+if (fs.existsSync(distDir)) {
+  fs.rmSync(distDir, { recursive: true, force: true });
+}
+fs.mkdirSync(distDir, { recursive: true });
+
+console.log(">>> [2/4] Compiling published tenants via bosun-garden...");
+const tenantCandidates = fs.readdirSync(publishedDir, { withFileTypes: true })
+  .filter(d => d.isDirectory())
+  .map(d => d.name);
+
+let compiledCount = 0;
+let skippedCount = 0;
+const start = Date.now();
+
+for (const tenant of tenantCandidates) {
+  const tenantPath = path.join(publishedDir, tenant);
+  // Verify tenant directory contains at least one markdown file
+  const hasMarkdown = fs.readdirSync(tenantPath, { recursive: true })
+    .some(f => typeof f === "string" && f.endsWith(".md"));
+
+  if (!hasMarkdown) {
+    console.log(`[-] Skipping empty tenant directory: ${tenant}`);
+    skippedCount++;
+    continue;
+  }
+
+  process.stdout.write(`[+] Compiling: ${tenant}... `);
+  try {
+    execSync(`"${compilerBin}" build --vault "${vaultPath}" --output "${distDir}" --tenant "${tenant}" --domain "blog" --origin "https://garden.alanwoodyard.com"`, {
+      encoding: "utf8",
+      stdio: ["pipe", "pipe", "pipe"]
+    });
+    console.log("OK");
+    compiledCount++;
+  } catch (err) {
+    console.log("FAILED");
+    if (err.stdout) console.error("    STDOUT:", err.stdout.trim());
+    if (err.stderr) console.error("    STDERR:", err.stderr.trim());
+    skippedCount++;
+  }
+}
+
+const elapsed = ((Date.now() - start) / 1000).toFixed(2);
+console.log(`\nCompilation completed: ${compiledCount} tenants built, ${skippedCount} skipped/failed in ${elapsed}s.`);
+
+console.log(">>> [3/4] Generating root index and edge security headers...");
+const tenantDirs = fs.readdirSync(distDir, { withFileTypes: true })
+  .filter(d => d.isDirectory() && !d.name.startsWith("_"))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const tenantCards = tenantDirs.map(d => {
+  const count = fs.readdirSync(path.join(distDir, d.name), { recursive: true })
+    .filter(f => typeof f === "string" && f.endsWith(".html")).length;
+  return `    <a href="/${d.name}/" class="tenant-row"><span class="tenant-slug">/${d.name}</span><span class="tenant-count">${count} pages</span><span class="tenant-status">ACTIVE</span></a>`;
+}).join("\n");
+
+const rootHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GARDEN // garden.alanwoodyard.com</title>
+  <script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script>
+  <style>
+    :root { --bg: #09090b; --card-bg: #121215; --border: #27272a; --text: #d4d4d8; --muted: #71717a; --accent: #22c55e; --font-mono: ui-monospace, "Cascadia Code", monospace; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; padding: 32px 24px; }
+    .wrapper { max-width: 960px; margin: 0 auto; }
+    header { border: 1px solid var(--border); padding: 16px 20px; margin-bottom: 24px; background: var(--card-bg); }
+    .meta-line { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 8px; }
+    h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.05em; color: #fafafa; }
+    .subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .tenant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .tenant-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--border); text-decoration: none; color: var(--text); }
+    .tenant-row:hover { border-color: #52525b; background: #18181b; }
+    .tenant-slug { font-weight: 600; color: #f4f4f5; }
+    .tenant-count { font-size: 11px; color: var(--muted); }
+    .tenant-status { font-size: 10px; color: var(--accent); border: 1px solid rgba(34, 197, 94, 0.25); padding: 2px 6px; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    footer a { color: var(--text); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="meta-line"><span>SOVEREIGN ESTATE // DIGITAL GARDEN INGRESS</span><span>NODE: KATY-TX // ORIGIN: garden.alanwoodyard.com</span></div>
+      <h1>DIGITAL GARDEN FLEET DIRECTORY</h1>
+      <p class="subtitle">Multi-tenant Rowan CST compiler output. Sovereign digital garden network.</p>
+    </header>
+    <main class="tenant-grid">\n${tenantCards}\n    </main>
+    <footer><span>RETURN TO APEX: <a href="https://alanwoodyard.com">alanwoodyard.com</a></span><span>ENGINE: bosun-garden // HOSTED ON CLOUDFLARE EDGE</span></footer>
+  </div>
+</body>
+</html>`;
+fs.writeFileSync(path.join(distDir, "index.html"), rootHtml, "utf8");
+
+const notFoundHtml = `<!DOCTYPE html><html><head><title>404</title><script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script><style>body{background:#09090b;color:#71717a;font-family:ui-monospace,monospace;font-size:13px;padding:48px;}a{color:#22c55e;text-decoration:none;}</style></head><body><p>[404 // UNROUTED NOTE]</p><p style="margin-top:8px;"><a href="/">? RETURN TO GARDEN INDEX</a></p></body></html>`;
+fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
+
+const headers = `/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n`;
+fs.writeFileSync(path.join(distDir, "_headers"), headers, "utf8");
+
+console.log(">>> [4/4] Deploying to Cloudflare Pages...");
+execSync("npx wrangler pages deploy dist --project-name ss-garden-alanwoodyard --branch main --commit-dirty=true", { stdio: "inherit" });
+console.log(">>> Deployment pipeline complete.");
