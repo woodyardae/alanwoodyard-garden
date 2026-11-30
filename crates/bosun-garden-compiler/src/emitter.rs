@@ -61,6 +61,24 @@ pub enum BuildEvent {
         output_dir: PathBuf,
         pages: usize,
     },
+    /// A diagnostic warning occurred (e.g. malformed or missing frontmatter).
+    Warning {
+        path: PathBuf,
+        message: String,
+    },
+}
+
+impl BuildEvent {
+    /// Stable event name matching JSON telemetry.
+    pub fn event_name(&self) -> &'static str {
+        match self {
+            Self::Started { .. } => "tenant_started",
+            Self::Compiled { .. } => "tenant_compiled",
+            Self::Page { .. } => "page_emitted",
+            Self::Finished { .. } => "tenant_finished",
+            Self::Warning { .. } => "warning_emitted",
+        }
+    }
 }
 
 struct SearchDoc {
@@ -117,6 +135,20 @@ where
     R: FnMut(BuildEvent),
 {
     let origin = crate::normalize_origin(origin)?;
+    let mut reported_warnings = std::collections::BTreeSet::new();
+    let mut warning_reporter = |event: BuildEvent| {
+        if let BuildEvent::Warning {
+            ref path,
+            ref message,
+        } = event
+        {
+            if reported_warnings.insert((path.clone(), message.clone())) {
+                report(event);
+            }
+        } else {
+            report(event);
+        }
+    };
     let mut tenants = crate::list_tenant_slugs(root, domain)?;
     if let Some(tenant) = only {
         if !is_safe_tenant(tenant) {
@@ -140,11 +172,12 @@ where
     }
     let mut compiled = Vec::with_capacity(tenants.len());
     for tenant in &tenants {
-        report(BuildEvent::Started {
+        warning_reporter(BuildEvent::Started {
             tenant: tenant.clone(),
         });
-        let vault = crate::compile_vault(root, domain, tenant, &origin)?;
-        report(BuildEvent::Compiled {
+        let vault =
+            crate::compile_vault_reporting(root, domain, tenant, &origin, &mut warning_reporter)?;
+        warning_reporter(BuildEvent::Compiled {
             tenant: tenant.clone(),
             pages: vault.pages.len(),
         });
@@ -152,7 +185,13 @@ where
     }
     let mut emitted = Vec::with_capacity(compiled.len());
     for (tenant, vault) in &compiled {
-        emitted.push(write_site(dist, tenant, &origin, vault, &mut report)?);
+        emitted.push(write_site(
+            dist,
+            tenant,
+            &origin,
+            vault,
+            &mut warning_reporter,
+        )?);
     }
     Ok(emitted)
 }

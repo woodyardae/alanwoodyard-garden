@@ -59,6 +59,9 @@ pub fn parse_note_frontmatter(source: &str) -> Result<Option<NoteFrontmatter>, S
     let Some(doc) = docs.first() else {
         return Ok(Some(NoteFrontmatter::default()));
     };
+    if doc.is_null() || doc.is_badvalue() {
+        return Ok(Some(NoteFrontmatter::default()));
+    }
     let Some(mapping) = doc.as_hash() else {
         return Err("frontmatter must be a YAML mapping".to_string());
     };
@@ -91,13 +94,20 @@ fn frontmatter_yaml(source: &str) -> Result<Option<&str>, String> {
     if !source.starts_with("---") {
         return Ok(None);
     }
-    let after_open = if source.starts_with("---\r\n") {
-        5
-    } else if source.starts_with("---\n") {
-        4
+    let mut after_open = 3;
+    while after_open < source.len()
+        && (source.as_bytes()[after_open] == b' ' || source.as_bytes()[after_open] == b'\t')
+    {
+        after_open += 1;
+    }
+    if source[after_open..].starts_with("\r\n") {
+        after_open += 2;
+    } else if source[after_open..].starts_with('\n') {
+        after_open += 1;
     } else {
         return Err("frontmatter fence must be its own line".to_string());
-    };
+    }
+
     let rest = &source[after_open..];
     let mut search_from = 0usize;
     while let Some(rel) = rest[search_from..].find("---") {
@@ -107,7 +117,12 @@ fn frontmatter_yaml(source: &str) -> Result<Option<&str>, String> {
             search_from = abs + 3;
             continue;
         }
-        let after_close = abs + 3;
+        let mut after_close = abs + 3;
+        while after_close < rest.len()
+            && (rest.as_bytes()[after_close] == b' ' || rest.as_bytes()[after_close] == b'\t')
+        {
+            after_close += 1;
+        }
         let closes_line = rest[after_close..].starts_with("\r\n")
             || rest[after_close..].starts_with('\n')
             || after_close == rest.len();
@@ -144,6 +159,17 @@ mod tests {
     fn missing_and_unclosed_frontmatter() {
         assert!(parse_note_frontmatter("No fence\n").unwrap().is_none());
         assert!(parse_note_frontmatter("---\nblog: x\n").is_err());
+    }
+
+    #[test]
+    fn frontmatter_fence_tolerates_trailing_whitespace_and_comments() {
+        let with_spaces = "---\t \nblog: \"tenant\"\n---  \nBody\n";
+        let fm = parse_note_frontmatter(with_spaces).unwrap().unwrap();
+        assert_eq!(fm.get_str("blog"), Some("tenant"));
+
+        let comments_only = "---\n# Just a comment\n---\nBody\n";
+        let fm_empty = parse_note_frontmatter(comments_only).unwrap().unwrap();
+        assert!(fm_empty.scalars.is_empty());
     }
 
     #[test]

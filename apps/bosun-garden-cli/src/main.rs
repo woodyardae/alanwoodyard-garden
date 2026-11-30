@@ -179,6 +179,11 @@ fn write_build_event(event: &BuildEvent) -> Result<(), CliError> {
             "output_dir": output_dir.display().to_string(),
             "pages": pages,
         }),
+        BuildEvent::Warning { path, message } => json!({
+            "event": "warning_emitted",
+            "path": path.display().to_string(),
+            "message": message,
+        }),
     };
     write_json(&value)
 }

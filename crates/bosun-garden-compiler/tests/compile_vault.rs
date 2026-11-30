@@ -376,3 +376,85 @@ fn rejects_non_utf8_markdown() {
     let err = compile_vault(&scratch.0, "blog", "acme", "https://garden.example").unwrap_err();
     assert!(matches!(err, CompileError::Utf8 { .. }));
 }
+
+#[test]
+fn skips_malformed_and_missing_frontmatter_and_emits_warnings() {
+    let scratch = Scratch::new("resilient");
+    scratch.write(
+        "valid.md",
+        "---\nblog: \"acme\"\ntitle: Valid\n---\n\nValid note.\n",
+    );
+    scratch.write(
+        "no_frontmatter.md",
+        "# Header\n\nJust text without frontmatter.\n",
+    );
+    scratch.write(
+        "inbox/unclosed_fence.md",
+        "---\nblog: \"acme\"\ntitle: Incomplete draft\nBody without closing fence.\n",
+    );
+    scratch.write(
+        "drafts/bad_yaml.md",
+        "---\nblog: [unterminated list\n---\nDraft note.\n",
+    );
+    scratch.write(
+        "other.md",
+        "---\nblog: \"other\"\ntitle: Other\n---\n\nOther tenant.\n",
+    );
+
+    let mut events = Vec::new();
+    let dist = scratch.0.join("dist");
+    let sites = emit_tenant_sites(
+        &scratch.0,
+        "blog",
+        "https://garden.example",
+        &dist,
+        Some("acme"),
+        |event| events.push(event),
+    )
+    .unwrap();
+
+    assert_eq!(sites.len(), 1);
+    assert_eq!(sites[0].pages.len(), 1);
+    assert_eq!(sites[0].pages[0].source, "valid.md");
+
+    // Check warning events
+    let warnings: Vec<&BuildEvent> = events
+        .iter()
+        .filter(|e| matches!(e, BuildEvent::Warning { .. }))
+        .collect();
+    assert!(warnings.len() >= 3);
+    assert!(warnings.iter().any(|e| matches!(e, BuildEvent::Warning { path, .. } if path.to_string_lossy().contains("no_frontmatter.md"))));
+    assert!(warnings.iter().any(|e| matches!(e, BuildEvent::Warning { path, .. } if path.to_string_lossy().contains("unclosed_fence.md"))));
+    assert!(warnings.iter().any(|e| matches!(e, BuildEvent::Warning { path, .. } if path.to_string_lossy().contains("bad_yaml.md"))));
+    assert!(!warnings.iter().any(|e| matches!(e, BuildEvent::Warning { path, .. } if path.to_string_lossy().contains("other.md"))));
+
+    // compile_vault directly should also succeed without error
+    let compiled = compile_vault(&scratch.0, "blog", "acme", "https://garden.example").unwrap();
+    assert_eq!(compiled.pages.len(), 1);
+    assert_eq!(compiled.pages[0].relative_path, "valid.md");
+}
+
+#[test]
+fn fails_when_matching_tenant_notes_collide() {
+    let scratch = Scratch::new("collision");
+    scratch.write(
+        "hello.md",
+        "---\nblog: \"acme\"\ntitle: Hello 1\n---\n\nOne\n",
+    );
+    scratch.write(
+        "hello/index.md",
+        "---\nblog: \"acme\"\ntitle: Hello 2\n---\n\nTwo\n",
+    );
+    let dist = scratch.0.join("dist");
+    let err = emit_tenant_sites(
+        &scratch.0,
+        "blog",
+        "https://garden.example",
+        &dist,
+        Some("acme"),
+        |_| {},
+    )
+    .unwrap_err();
+    assert!(matches!(err, CompileError::OutputCollision { .. }));
+}
+

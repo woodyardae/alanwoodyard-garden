@@ -110,6 +110,12 @@ struct Loaded {
     title: Option<String>,
 }
 
+enum LoadedNoteResult {
+    Indexed(IndexedNote),
+    Warning(BuildEvent),
+    Skipped,
+}
+
 /// Walk `root`, keep notes whose `domain` frontmatter key equals `tenant`, and emit HTML.
 ///
 /// `blog: "tenant-slug"` is the domain-scoped tenant key. Each selected note is
@@ -120,18 +126,39 @@ pub fn compile_vault(
     tenant: &str,
     origin: &str,
 ) -> Result<CompiledVault, CompileError> {
+    compile_vault_reporting(root, domain, tenant, origin, |_| {})
+}
+
+/// Walk `root`, compile notes matching `tenant`, and stream [`BuildEvent`]s (including warnings).
+pub fn compile_vault_reporting<R>(
+    root: &Path,
+    domain: &str,
+    tenant: &str,
+    origin: &str,
+    mut report: R,
+) -> Result<CompiledVault, CompileError>
+where
+    R: FnMut(BuildEvent),
+{
     if domain.is_empty() || tenant.is_empty() {
         return Err(CompileError::Tenant);
     }
     let origin = normalize_origin(origin)?;
     let files = walk_markdown(root)?;
-    let indexed: Vec<IndexedNote> = files
+    let load_results: Vec<Result<LoadedNoteResult, CompileError>> = files
         .par_iter()
-        .map(|path| load_and_index(root, path, domain, tenant))
-        .collect::<Result<Vec<_>, _>>()?
-        .into_iter()
-        .flatten()
+        .map(|path| load_and_index_resilient(root, path, domain, tenant))
         .collect();
+
+    let mut indexed = Vec::new();
+    for result in load_results {
+        match result? {
+            LoadedNoteResult::Indexed(note) => indexed.push(note),
+            LoadedNoteResult::Warning(event) => report(event),
+            LoadedNoteResult::Skipped => {}
+        }
+    }
+
     let published = publish_vault(&indexed, &origin, tenant);
     let graph = bosun_garden_core::build_link_graph(&indexed);
     let mut pages = Vec::with_capacity(indexed.len());
@@ -151,44 +178,42 @@ pub fn compile_vault(
     Ok(CompiledVault { pages, graph })
 }
 
-fn load_and_index(
+fn load_and_index_resilient(
     root: &Path,
     path: &Path,
     domain: &str,
     tenant: &str,
-) -> Result<Option<IndexedNote>, CompileError> {
-    let Some(loaded) = load_note(root, path, domain, tenant)? else {
-        return Ok(None);
-    };
-    match index_note(loaded.relative_path, loaded.source, loaded.title) {
-        Ok(note) => Ok(Some(note)),
-        Err(CoreError::LossyRoundTrip) => Err(CompileError::LossyCst {
-            path: path.to_path_buf(),
-        }),
-    }
-}
-
-fn load_note(
-    root: &Path,
-    path: &Path,
-    domain: &str,
-    tenant: &str,
-) -> Result<Option<Loaded>, CompileError> {
+) -> Result<LoadedNoteResult, CompileError> {
     let source = read_markdown(path)?;
-    let Some(frontmatter) = parsed_frontmatter(path, &source)? else {
-        return Ok(None);
-    };
-    let Some(slug) = frontmatter.get_str(domain) else {
-        return Ok(None);
-    };
-    if slug != tenant {
-        return Ok(None);
+    match parse_note_frontmatter(&source) {
+        Ok(Some(frontmatter)) => {
+            let Some(slug) = frontmatter.get_str(domain) else {
+                return Ok(LoadedNoteResult::Skipped);
+            };
+            if slug != tenant {
+                return Ok(LoadedNoteResult::Skipped);
+            }
+            let loaded = Loaded {
+                relative_path: relative_key(root, path),
+                source,
+                title: frontmatter.get_str("title").map(str::to_string),
+            };
+            match index_note(loaded.relative_path, loaded.source, loaded.title) {
+                Ok(note) => Ok(LoadedNoteResult::Indexed(note)),
+                Err(CoreError::LossyRoundTrip) => Err(CompileError::LossyCst {
+                    path: path.to_path_buf(),
+                }),
+            }
+        }
+        Ok(None) => Ok(LoadedNoteResult::Warning(BuildEvent::Warning {
+            path: path.to_path_buf(),
+            message: "note has no frontmatter".to_string(),
+        })),
+        Err(message) => Ok(LoadedNoteResult::Warning(BuildEvent::Warning {
+            path: path.to_path_buf(),
+            message: format!("frontmatter is not YAML 1.2: {message}"),
+        })),
     }
-    Ok(Some(Loaded {
-        relative_path: relative_key(root, path),
-        source,
-        title: frontmatter.get_str("title").map(str::to_string),
-    }))
 }
 
 pub(crate) fn list_tenant_slugs(root: &Path, domain: &str) -> Result<Vec<String>, CompileError> {
@@ -211,8 +236,9 @@ pub(crate) fn list_tenant_slugs(root: &Path, domain: &str) -> Result<Vec<String>
 
 fn tenant_slug(path: &Path, domain: &str) -> Result<Option<String>, CompileError> {
     let source = read_markdown(path)?;
-    let Some(frontmatter) = parsed_frontmatter(path, &source)? else {
-        return Ok(None);
+    let frontmatter = match parse_note_frontmatter(&source) {
+        Ok(Some(fm)) => fm,
+        Ok(None) | Err(_) => return Ok(None),
     };
     Ok(frontmatter
         .get_str(domain)
@@ -232,19 +258,6 @@ fn read_markdown(path: &Path) -> Result<String, CompileError> {
         source.remove(0);
     }
     Ok(source)
-}
-
-fn parsed_frontmatter(
-    path: &Path,
-    source: &str,
-) -> Result<Option<crate::frontmatter::NoteFrontmatter>, CompileError> {
-    match parse_note_frontmatter(source) {
-        Ok(frontmatter) => Ok(frontmatter),
-        Err(message) => Err(CompileError::Frontmatter {
-            path: path.to_path_buf(),
-            message,
-        }),
-    }
 }
 
 pub(crate) fn normalize_origin(origin: &str) -> Result<String, CompileError> {

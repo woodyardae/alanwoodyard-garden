@@ -170,3 +170,59 @@ fn help_exits_cleanly() {
     assert!(stdout.contains("--output"));
     assert!(stdout.contains("--tenant"));
 }
+
+#[test]
+fn build_succeeds_with_malformed_and_missing_frontmatter_emitting_warning_events() {
+    let scratch = Scratch::new("warnings");
+    scratch.write("hello.md", HELLO);
+    scratch.write(
+        "drafts/bad.md",
+        "---\nblog: [broken yaml\n---\nDraft note\n",
+    );
+    scratch.write(
+        "inbox/nofm.md",
+        "# Header\n\nNo frontmatter note\n",
+    );
+    let dist = scratch.0.join("dist");
+    let output = bosun()
+        .args([
+            "build",
+            "--vault",
+            scratch.0.to_str().unwrap(),
+            "--output",
+            dist.to_str().unwrap(),
+            "--tenant",
+            "acme",
+            "--origin",
+            "https://garden.example",
+        ])
+        .output()
+        .unwrap();
+
+    assert!(
+        output.status.success(),
+        "status {:?}\nstdout {}\nstderr {}",
+        output.status.code(),
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let events = json_lines(&output);
+    let names: Vec<&str> = events
+        .iter()
+        .map(|event| event["event"].as_str().unwrap())
+        .collect();
+
+    assert!(names.contains(&"warning_emitted"));
+    let warnings: Vec<&Value> = events
+        .iter()
+        .filter(|event| event["event"] == "warning_emitted")
+        .collect();
+    assert!(warnings.len() >= 2);
+    assert!(warnings.iter().any(|w| w["path"].as_str().unwrap().contains("bad.md")));
+    assert!(warnings.iter().any(|w| w["path"].as_str().unwrap().contains("nofm.md")));
+
+    let finished = events.last().unwrap();
+    assert_eq!(finished["event"], "build_finished");
+    assert_eq!(finished["ok"], true);
+}
+

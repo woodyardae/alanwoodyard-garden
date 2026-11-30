@@ -55,7 +55,7 @@ pub fn emit_page(
     html.push_str(&escape_public(title));
     html.push_str("</title>\n<style>\n");
     html.push_str(BASELINE_CSS);
-    html.push_str("</style>\n");
+    html.push_str("</style>\n<script defer src=\"/stats/script.js\" data-website-id=\"4e8e2720-662b-4cda-bdb7-146bcbbf3922\" data-host-url=\"/stats\" onerror=\"this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);\"></script>\n");
     html.push_str(SEARCH_SLOT_OPEN);
     html.push_str("[]</script>\n</head>\n<body>\n<form class=\"search\" role=\"search\">\n<label for=\"garden-search\">Search</label>\n<input id=\"garden-search\" type=\"search\" name=\"q\" autocomplete=\"off\">\n<ul id=\"garden-search-results\"></ul>\n</form>\n<article data-path=\"");
     html.push_str(&escape_attr(relative_path));
