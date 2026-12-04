@@ -1,0 +1,22 @@
+[
+  {
+    "title": "gavel",
+    "permalink": "https://garden.alanwoodyard.com/gavel",
+    "content": "GVL-1001 - Institutional Bylaws and Committee Charter Architecture GVL-1002 - Formal Meeting Minutes and Parliamentary Procedure Records GVL-1003 - Motion Tallies, Roll-Call Votes, and Resolution Records"
+  },
+  {
+    "title": "GVL-1001 - Institutional Bylaws and Committee Charter Architecture",
+    "permalink": "https://garden.alanwoodyard.com/gavel/03-published/gavel/gvl-1001-institutional-bylaws-and-committee-charter-architecture",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Institutional Bylaws and Committee Charter Architecture Managing formal organizations, non-profit committees, and governing boards requires rigorous version-controlled bylaws and committee charters. Gavel structures organizational governance documents around structured frontmatter metadata and immutable structural rules. Governance Invariants 1. **Version-Controlled Bylaws:** Governing documents serialize into strict Markdown formats with revision dates and voting ratification tags. 2. **Committee Charter Mapping:** Sub-committees and working groups record explicit scopes, officer rosters, and decision-making mandates. 3. **Amendment Audit Trails:** Bylaw amendments track historical changes cleanly through append-only log references. Structured institutional bylaws ensure absolute clarity of authority and compliance across governing bodies. "
+  },
+  {
+    "title": "GVL-1002 - Formal Meeting Minutes and Parliamentary Procedure Records",
+    "permalink": "https://garden.alanwoodyard.com/gavel/03-published/gavel/gvl-1002-formal-meeting-minutes-and-parliamentary-procedure-records",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Formal Meeting Minutes and Parliamentary Procedure Records Recording board meetings and committee sessions according to established parliamentary procedure requires standardized meeting minute formats. Gavel catalogs meeting agendas, roll calls, discussion summaries, and official proceedings. Parliamentary Invariants * **Structured Agenda Archival:** Meeting agendas structure into timed items, committee reports, and uncompleted business queues. * **Attendance and Quorum Logging:** Roll call tracking records active quorum status and voting member rosters. * **Action Item Tracking:** Meeting outcomes link directly to task management registries for verifiable execution. Rigorous meeting minutes provide an unassailable historical record of organizational decisions and quorum resolutions. "
+  },
+  {
+    "title": "GVL-1003 - Motion Tallies, Roll-Call Votes, and Resolution Records",
+    "permalink": "https://garden.alanwoodyard.com/gavel/03-published/gavel/gvl-1003-motion-tallies-roll-call-votes-and-resolution-records",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Motion Tallies, Roll-Call Votes, and Resolution Records Deliberating and voting on formal motions requires precise recording of ayes, nays, abstentions, and official resolution texts. Gavel structures motion tallies and voting records into machine-readable YAML frontmatter blocks. Voting Invariants * **Granular Vote Tallies:** Motions record explicit counts for ayes, nays, and abstentions alongside individual member vote arrays. * **Resolution Archival:** Passed resolutions serialize into durable plain-text records referencing governing charter provisions. * **Execution Status Tracking:** Board resolutions link to implementation logs to verify institutional follow-through. Transparent motion tallies and resolution records maintain democratic accountability and traceable governance. "
+  }
+]

@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fff; }
+a { color: #0b57d0; }
+code, pre { font-family: ui-monospace, monospace; }
+pre { overflow: auto; padding: 0.75rem; background: #f4f4f4; }
+.search { margin: 0 0 1.5rem; }
+.backlinks { margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }
+.backlinks summary { cursor: pointer; }

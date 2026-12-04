@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../../assets/stylesheets/main.css">
+<script src="../../../assets/javascripts/search.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WYN-1002 - Pilot Charts, Ocean Routing Legs, and Current Atlases</title>
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fff; }
+a { color: #0b57d0; }
+code, pre { font-family: ui-monospace, monospace; }
+pre { overflow: auto; padding: 0.75rem; background: #f4f4f4; }
+.search { margin: 0 0 1.5rem; }
+.backlinks { margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }
+.backlinks summary { cursor: pointer; }
+</style>
+<script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script>
+<script type="application/json" id="search-index">{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "wayfinder",
+      "text": "WFN-1001 - Offline Route Geometry and GeoJSON Transit Manifests WFN-1002 - Dynamic Itinerary Stitching and CalDAV Transit Sync WFN-1003 - Expedition Packing Manifests and Weight Distribution Analysis WFN-1004 - Offline Route Geometry and GeoJSON Transit Manifests WFN-1005 - Dynamic Itinerary Stitching and CalDAV Transit Sync WFN-1006 - Expedition Packing Manifests and Weight Distribution Analysis WYN-1001 - Celestial Navigation Tables and Sight Reduction Worksheets WYN-1002 - Pilot Charts, Ocean Routing Legs, and Current Atlases WYN-1003 - Coastal Waypoints, Electronic Chart Plotting, and Passage Plans"
+    },
+    {
+      "location": "03-published/wayfinder/wfn-1001-offline-route-geometry-and-geojson-transit-manifests/",
+      "title": "WFN-1001 - Offline Route Geometry and GeoJSON Transit Manifests",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Offline Route Geometry and GeoJSON Transit Manifests Relying on cloud-dependent mapping tiles introduces single points of failure during remote field operations. Storing transit routes and waypoints as structured GeoJSON files guarantees offline availability across mobile and desktop nodes. GeoJSON Routing Invariants 1. **Standardized Feature Collections:** Routes serialize as RFC 7946 compliant FeatureCollections containing LineString geometries and elevation metadata. 2. **Local Tile Caching:** Offline map bundles store vector tiles in local SQLite containers, eliminating runtime network requests. 3. **Waypoint Metadata Linking:** Waypoints reference local contact dossiers and equipment inventories via direct wikilinks. Sovereign navigation tooling ensures transit routes remain functional beyond cellular network boundaries. "
+    },
+    {
+      "location": "03-published/wayfinder/wfn-1002-dynamic-itinerary-stitching-and-caldav-transit-sync/",
+      "title": "WFN-1002 - Dynamic Itinerary Stitching and CalDAV Transit Sync",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Dynamic Itinerary Stitching and CalDAV Transit Sync Coordinating multi-leg travel schedules across disparate booking confirmations requires deterministic calendar synchronization. CalDAV protocols provide standardized event streaming without proprietary vendor lock-in. Itinerary Invariants * **RFC 5545 Compliance:** Transit legs and hotel waypoints generate standard VEVENT components with embedded GPS coordinates. * **Declarative Booking Sidecars:** Confirmation PDFs pair with JSON metadata sidecars capturing booking references and cancellation policies. * **Automated Timeline Merging:** The Wayfinder engine resolves overlapping transit windows and flags impossible connection intervals. Deterministic calendar synchronization keeps expedition timelines transparent and resilient to change. "
+    },
+    {
+      "location": "03-published/wayfinder/wfn-1003-expedition-packing-manifests-and-weight-distribution-analysis/",
+      "title": "WFN-1003 - Expedition Packing Manifests and Weight Distribution Analysis",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Expedition Packing Manifests and Weight Distribution Analysis Field expeditions demand rigorous gear tracking to prevent payload overloads and ensure critical safety equipment is never left behind. Linking packing checklists directly to physical inventory manifests balances load distribution across team members. Packing Manifest Invariants - **Item-Level Weight Tagging:** Every piece of gear declares base dry weight in grams inside its frontmatter metadata block. - **Category-Based Allocation:** Gear sorts dynamically into group shelter, personal kit, rations, and emergency medical categories. - **Redundancy Auditing:** The packaging engine flags single points of failure where critical gear lacks backup coverage. Strict weight analysis protects field teams against equipment failure and excessive physical strain. "
+    },
+    {
+      "location": "03-published/wayfinder/wfn-1004-offline-route-geometry-and-geojson-transit-manifests/",
+      "title": "WFN-1004 - Offline Route Geometry and GeoJSON Transit Manifests",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Offline Route Geometry and GeoJSON Transit Manifests Relying on cloud-dependent mapping tiles introduces single points of failure during remote field operations. Storing transit routes and waypoints as structured GeoJSON files guarantees offline availability across mobile and desktop nodes. GeoJSON Routing Invariants 1. **Standardized Feature Collections:** Routes serialize as RFC 7946 compliant FeatureCollections containing LineString geometries and elevation metadata. 2. **Local Tile Caching:** Offline map bundles store vector tiles in local SQLite containers, eliminating runtime network requests. 3. **Waypoint Metadata Linking:** Waypoints reference local contact dossiers and equipment inventories via direct wikilinks. Sovereign navigation tooling ensures transit routes remain functional beyond cellular network boundaries. "
+    },
+    {
+      "location": "03-published/wayfinder/wfn-1005-dynamic-itinerary-stitching-and-caldav-transit-sync/",
+      "title": "WFN-1005 - Dynamic Itinerary Stitching and CalDAV Transit Sync",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Dynamic Itinerary Stitching and CalDAV Transit Sync Coordinating multi-leg travel schedules across disparate booking confirmations requires deterministic calendar synchronization. CalDAV protocols provide standardized event streaming without proprietary vendor lock-in. Itinerary Invariants * **RFC 5545 Compliance:** Transit legs and hotel waypoints generate standard VEVENT components with embedded GPS coordinates. * **Declarative Booking Sidecars:** Confirmation PDFs pair with JSON metadata sidecars capturing booking references and cancellation policies. * **Automated Timeline Merging:** The Wayfinder engine resolves overlapping transit windows and flags impossible connection intervals. Deterministic calendar synchronization keeps expedition timelines transparent and resilient to change. "
+    },
+    {
+      "location": "03-published/wayfinder/wfn-1006-expedition-packing-manifests-and-weight-distribution-analysis/",
+      "title": "WFN-1006 - Expedition Packing Manifests and Weight Distribution Analysis",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Expedition Packing Manifests and Weight Distribution Analysis Field expeditions demand rigorous gear tracking to prevent payload overloads and ensure critical safety equipment is never left behind. Linking packing checklists directly to physical inventory manifests balances load distribution across team members. Packing Invariants * **Payload Thresholds:** Total manifest weights calculate automatically against defined vehicle or backpack cargo limits. * **Redundancy Auditing:** Critical survival gear flags require mandatory dual-operator sign-off before dispatch approval. * **Item Serialization:** High-value gear ties directly into asset tracking registers for permanent accountability. Rigorous packing analytics eliminate logistical blind spots and ensure safe, well-provisioned expeditions. "
+    },
+    {
+      "location": "03-published/wayfinder/wyn-1001-celestial-navigation-tables-and-sight-reduction-worksheets/",
+      "title": "WYN-1001 - Celestial Navigation Tables and Sight Reduction Worksheets",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Celestial Navigation Tables and Sight Reduction Worksheets Performing celestial navigation sight reductions using sextant altitude measurements, nautical almanacs, and Pub. No. 229/249 tables requires rigorous calculation workflows. Wayfinder structures celestial navigation dossiers around durable Markdown spreadsheets and sight reduction logs. Celestial Invariants 1. **Sextant Altitude Correction:** Observed sextant angles ($Hs$) factor index error, dip, refraction, and semidiameter to yield true altitude ($Ho$). 2. **Computed Altitude and Azimuth:** Intercept method (St. Hilaire) calculations determine computed altitude ($Hc$) and azimuth angle ($Zn$). 3. **Intercept and Intercept Line Plots:** Comparing $Ho$ versus $Hc$ plots lines of position (LOP) across Traverse spatial charts. Structured celestial navigation worksheets ensure absolute backup positioning when electronic satellite systems fail. "
+    },
+    {
+      "location": "03-published/wayfinder/wyn-1002-pilot-charts-ocean-routing-legs-and-current-atlases/",
+      "title": "WYN-1002 - Pilot Charts, Ocean Routing Legs, and Current Atlases",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Pilot Charts, Ocean Routing Legs, and Current Atlases Planning offshore passage routes and multi-week ocean legs requires analyzing historical pilot charts, prevailing wind roses, surface current atlases, and tropical storm statistics. Wayfinder catalogs oceanographic routing data. Routing Invariants * **Prevailing Wind and Current Frequencies:** Pilot chart probability matrices identify optimum seasonal sailing corridors and avoid storm zones. * **Great Circle and Rhumb Line Leg Splits:** Waypoint routing splits long ocean passages into manageable rhumb line and great circle legs. * **Climatological Risk Sinks:** Historical gale and hurricane frequency maps integrate directly into voyage risk assessment registers. Comprehensive ocean routing legs and pilot chart analyses ensure safer, faster offshore passages. "
+    },
+    {
+      "location": "03-published/wayfinder/wyn-1003-coastal-waypoints-electronic-chart-plotting-and-passage-plans/",
+      "title": "WYN-1003 - Coastal Waypoints, Electronic Chart Plotting, and Passage Plans",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Coastal Waypoints, Electronic Chart Plotting, and Passage Plans Designing coastal passage plans, electronic chart plotter waypoints, clearing bearings, and danger sectors is vital for safe harbor approaches. Wayfinder structures coastal navigation and waypoint registers. Coastal Invariants * **Waypoint Coordinate Serialization:** Latitude and longitude coordinates serialize into standardized GPX waypoint tables with explicit safety margins. * **Clearing Bearings and Transit Ranges:** Visual transits and electronic clearing lines protect vessels from shallow reefs and navigational hazards. * **Landfall and Approach Checklists:** Nighttime landfall procedures incorporate lighthouse light lists, radar conspicuous marks, and tide checks. Rigorous coastal waypoint planning prevents groundings and ensures confident pilotage in unfamiliar waters. "
+    }
+  ]
+}
+</script>
+<script type="application/json" id="hugo-index">[
+  {
+    "title": "wayfinder",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder",
+    "content": "WFN-1001 - Offline Route Geometry and GeoJSON Transit Manifests WFN-1002 - Dynamic Itinerary Stitching and CalDAV Transit Sync WFN-1003 - Expedition Packing Manifests and Weight Distribution Analysis WFN-1004 - Offline Route Geometry and GeoJSON Transit Manifests WFN-1005 - Dynamic Itinerary Stitching and CalDAV Transit Sync WFN-1006 - Expedition Packing Manifests and Weight Distribution Analysis WYN-1001 - Celestial Navigation Tables and Sight Reduction Worksheets WYN-1002 - Pilot Charts, Ocean Routing Legs, and Current Atlases WYN-1003 - Coastal Waypoints, Electronic Chart Plotting, and Passage Plans"
+  },
+  {
+    "title": "WFN-1001 - Offline Route Geometry and GeoJSON Transit Manifests",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wfn-1001-offline-route-geometry-and-geojson-transit-manifests",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Offline Route Geometry and GeoJSON Transit Manifests Relying on cloud-dependent mapping tiles introduces single points of failure during remote field operations. Storing transit routes and waypoints as structured GeoJSON files guarantees offline availability across mobile and desktop nodes. GeoJSON Routing Invariants 1. **Standardized Feature Collections:** Routes serialize as RFC 7946 compliant FeatureCollections containing LineString geometries and elevation metadata. 2. **Local Tile Caching:** Offline map bundles store vector tiles in local SQLite containers, eliminating runtime network requests. 3. **Waypoint Metadata Linking:** Waypoints reference local contact dossiers and equipment inventories via direct wikilinks. Sovereign navigation tooling ensures transit routes remain functional beyond cellular network boundaries. "
+  },
+  {
+    "title": "WFN-1002 - Dynamic Itinerary Stitching and CalDAV Transit Sync",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wfn-1002-dynamic-itinerary-stitching-and-caldav-transit-sync",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Dynamic Itinerary Stitching and CalDAV Transit Sync Coordinating multi-leg travel schedules across disparate booking confirmations requires deterministic calendar synchronization. CalDAV protocols provide standardized event streaming without proprietary vendor lock-in. Itinerary Invariants * **RFC 5545 Compliance:** Transit legs and hotel waypoints generate standard VEVENT components with embedded GPS coordinates. * **Declarative Booking Sidecars:** Confirmation PDFs pair with JSON metadata sidecars capturing booking references and cancellation policies. * **Automated Timeline Merging:** The Wayfinder engine resolves overlapping transit windows and flags impossible connection intervals. Deterministic calendar synchronization keeps expedition timelines transparent and resilient to change. "
+  },
+  {
+    "title": "WFN-1003 - Expedition Packing Manifests and Weight Distribution Analysis",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wfn-1003-expedition-packing-manifests-and-weight-distribution-analysis",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Expedition Packing Manifests and Weight Distribution Analysis Field expeditions demand rigorous gear tracking to prevent payload overloads and ensure critical safety equipment is never left behind. Linking packing checklists directly to physical inventory manifests balances load distribution across team members. Packing Manifest Invariants - **Item-Level Weight Tagging:** Every piece of gear declares base dry weight in grams inside its frontmatter metadata block. - **Category-Based Allocation:** Gear sorts dynamically into group shelter, personal kit, rations, and emergency medical categories. - **Redundancy Auditing:** The packaging engine flags single points of failure where critical gear lacks backup coverage. Strict weight analysis protects field teams against equipment failure and excessive physical strain. "
+  },
+  {
+    "title": "WFN-1004 - Offline Route Geometry and GeoJSON Transit Manifests",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wfn-1004-offline-route-geometry-and-geojson-transit-manifests",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Offline Route Geometry and GeoJSON Transit Manifests Relying on cloud-dependent mapping tiles introduces single points of failure during remote field operations. Storing transit routes and waypoints as structured GeoJSON files guarantees offline availability across mobile and desktop nodes. GeoJSON Routing Invariants 1. **Standardized Feature Collections:** Routes serialize as RFC 7946 compliant FeatureCollections containing LineString geometries and elevation metadata. 2. **Local Tile Caching:** Offline map bundles store vector tiles in local SQLite containers, eliminating runtime network requests. 3. **Waypoint Metadata Linking:** Waypoints reference local contact dossiers and equipment inventories via direct wikilinks. Sovereign navigation tooling ensures transit routes remain functional beyond cellular network boundaries. "
+  },
+  {
+    "title": "WFN-1005 - Dynamic Itinerary Stitching and CalDAV Transit Sync",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wfn-1005-dynamic-itinerary-stitching-and-caldav-transit-sync",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Dynamic Itinerary Stitching and CalDAV Transit Sync Coordinating multi-leg travel schedules across disparate booking confirmations requires deterministic calendar synchronization. CalDAV protocols provide standardized event streaming without proprietary vendor lock-in. Itinerary Invariants * **RFC 5545 Compliance:** Transit legs and hotel waypoints generate standard VEVENT components with embedded GPS coordinates. * **Declarative Booking Sidecars:** Confirmation PDFs pair with JSON metadata sidecars capturing booking references and cancellation policies. * **Automated Timeline Merging:** The Wayfinder engine resolves overlapping transit windows and flags impossible connection intervals. Deterministic calendar synchronization keeps expedition timelines transparent and resilient to change. "
+  },
+  {
+    "title": "WFN-1006 - Expedition Packing Manifests and Weight Distribution Analysis",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wfn-1006-expedition-packing-manifests-and-weight-distribution-analysis",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Expedition Packing Manifests and Weight Distribution Analysis Field expeditions demand rigorous gear tracking to prevent payload overloads and ensure critical safety equipment is never left behind. Linking packing checklists directly to physical inventory manifests balances load distribution across team members. Packing Invariants * **Payload Thresholds:** Total manifest weights calculate automatically against defined vehicle or backpack cargo limits. * **Redundancy Auditing:** Critical survival gear flags require mandatory dual-operator sign-off before dispatch approval. * **Item Serialization:** High-value gear ties directly into asset tracking registers for permanent accountability. Rigorous packing analytics eliminate logistical blind spots and ensure safe, well-provisioned expeditions. "
+  },
+  {
+    "title": "WYN-1001 - Celestial Navigation Tables and Sight Reduction Worksheets",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wyn-1001-celestial-navigation-tables-and-sight-reduction-worksheets",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Celestial Navigation Tables and Sight Reduction Worksheets Performing celestial navigation sight reductions using sextant altitude measurements, nautical almanacs, and Pub. No. 229/249 tables requires rigorous calculation workflows. Wayfinder structures celestial navigation dossiers around durable Markdown spreadsheets and sight reduction logs. Celestial Invariants 1. **Sextant Altitude Correction:** Observed sextant angles ($Hs$) factor index error, dip, refraction, and semidiameter to yield true altitude ($Ho$). 2. **Computed Altitude and Azimuth:** Intercept method (St. Hilaire) calculations determine computed altitude ($Hc$) and azimuth angle ($Zn$). 3. **Intercept and Intercept Line Plots:** Comparing $Ho$ versus $Hc$ plots lines of position (LOP) across Traverse spatial charts. Structured celestial navigation worksheets ensure absolute backup positioning when electronic satellite systems fail. "
+  },
+  {
+    "title": "WYN-1002 - Pilot Charts, Ocean Routing Legs, and Current Atlases",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wyn-1002-pilot-charts-ocean-routing-legs-and-current-atlases",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Pilot Charts, Ocean Routing Legs, and Current Atlases Planning offshore passage routes and multi-week ocean legs requires analyzing historical pilot charts, prevailing wind roses, surface current atlases, and tropical storm statistics. Wayfinder catalogs oceanographic routing data. Routing Invariants * **Prevailing Wind and Current Frequencies:** Pilot chart probability matrices identify optimum seasonal sailing corridors and avoid storm zones. * **Great Circle and Rhumb Line Leg Splits:** Waypoint routing splits long ocean passages into manageable rhumb line and great circle legs. * **Climatological Risk Sinks:** Historical gale and hurricane frequency maps integrate directly into voyage risk assessment registers. Comprehensive ocean routing legs and pilot chart analyses ensure safer, faster offshore passages. "
+  },
+  {
+    "title": "WYN-1003 - Coastal Waypoints, Electronic Chart Plotting, and Passage Plans",
+    "permalink": "https://garden.alanwoodyard.com/wayfinder/03-published/wayfinder/wyn-1003-coastal-waypoints-electronic-chart-plotting-and-passage-plans",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Coastal Waypoints, Electronic Chart Plotting, and Passage Plans Designing coastal passage plans, electronic chart plotter waypoints, clearing bearings, and danger sectors is vital for safe harbor approaches. Wayfinder structures coastal navigation and waypoint registers. Coastal Invariants * **Waypoint Coordinate Serialization:** Latitude and longitude coordinates serialize into standardized GPX waypoint tables with explicit safety margins. * **Clearing Bearings and Transit Ranges:** Visual transits and electronic clearing lines protect vessels from shallow reefs and navigational hazards. * **Landfall and Approach Checklists:** Nighttime landfall procedures incorporate lighthouse light lists, radar conspicuous marks, and tide checks. Rigorous coastal waypoint planning prevents groundings and ensures confident pilotage in unfamiliar waters. "
+  }
+]
+</script>
+
+</head>
+<body data-site-root="../../../">
+<form class="search" role="search">
+<label for="garden-search">Search</label>
+<input id="garden-search" type="search" name="q" autocomplete="off">
+<ul id="garden-search-results"></ul>
+</form>
+<article data-path="03 Published/wayfinder/WYN-1002 - Pilot Charts, Ocean Routing Legs, and Current Atlases.md">
+<div class="public">
+<p>&gt; **Living Document Notice** &gt; *Staged 2026-09-28.* Living revisions and interconnected notes live in the <a href="https://garden.bosunpkm.com/03-Published/wayfinder/pilot-charts-ocean-routing-legs-and-current-atlases">Bosun PKM Garden</a>.</p>
+<h1>Pilot Charts, Ocean Routing Legs, and Current Atlases</h1>
+<p>Planning offshore passage routes and multi-week ocean legs requires analyzing historical pilot charts, prevailing wind roses, surface current atlases, and tropical storm statistics. Wayfinder catalogs oceanographic routing data.</p>
+<h3>Routing Invariants</h3>
+<p>* **Prevailing Wind and Current Frequencies:** Pilot chart probability matrices identify optimum seasonal sailing corridors and avoid storm zones. * **Great Circle and Rhumb Line Leg Splits:** Waypoint routing splits long ocean passages into manageable rhumb line and great circle legs. * **Climatological Risk Sinks:** Historical gale and hurricane frequency maps integrate directly into voyage risk assessment registers.</p>
+<p>Comprehensive ocean routing legs and pilot chart analyses ensure safer, faster offshore passages.</p>
+</div>
+<section class="backlinks" data-cut="below">
+<details>
+<summary>Backlinks</summary>
+* **Directus Target**: wayfinder-blog
+* **Garden Source Reference**: [[MOC - Wayfinder Navigation Engine]], [[MOC - Fleet Operations]], [[GLS-1002 - Tidal Current Forecasting]]
+</details>
+</section>
+</article>
+</body>
+</html>

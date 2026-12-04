@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://garden.alanwoodyard.com/outrigger</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1001-verifying-autonomous-agent-bounds-with-pure-standard-library</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1002-the-task-manifest-protocol-explicit-authority-in-ci</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1003-additive-data-contracts-evolving-note-schemas-without-breaking-legacy-vaults</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1004-failure-isolation-why-conversion-pipelines-must-fail-closed-on-ambiguous-syntax</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1005-egress-control-enforcing-ephemeral-loopback-isolation-in-document-extractors</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1006-resident-memory-caps-preventing-rss-bloat-in-batch-vault-ingestion</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1007-deterministic-file-descriptors-eliminating-leaked-handles-across-worker-spawns</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1008-symlink-traversal-traps-confining-pipeline-traversal-to-vault-boundaries</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1009-ephemeral-workspaces-atomic-scratch-directory-lifecycles-with-guaranteed-cleanup</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/outrigger/03-published/outrigger/out-1010-wall-clock-execution-budgets-eliminating-infinite-loops-in-regex-tokenizers</loc></url>
+</urlset>

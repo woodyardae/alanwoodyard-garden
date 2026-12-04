@@ -1,0 +1,29 @@
+{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "proctor",
+      "text": "PRC-1001 - Legal Dockets and PACER Filing Chronology Archival PRC-1002 - Contract Clause Libraries and Statutory Compliance Tagging PRC-1003 - Chain of Custody Logging and Legal Counsel Dossiers"
+    },
+    {
+      "location": "03-published/proctor/prc-1001-legal-dockets-and-pacer-filing-chronology-archival/",
+      "title": "PRC-1001 - Legal Dockets and PACER Filing Chronology Archival",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Legal Dockets and PACER Filing Chronology Archival Managing litigation records, court dockets, and filing deadlines requires meticulous chronological tracking and permanent local document archiving. Proctor structures legal dockets and case histories as structured plain-text dossiers. Docket Invariants 1. **PACER Docket Normalization:** Court filing entries, case numbers, and timestamps serialize into clean frontmatter arrays. 2. **Permanent Document Cashing:** Downloaded court filings and exhibits secure against bit rot using cryptographic content hashes. 3. **Filing Deadline Tracking:** Procedural deadlines tie directly into task management and calendar synchronization engines. Robust docket archival ensures complete legal clarity and rapid access to official case histories. "
+    },
+    {
+      "location": "03-published/proctor/prc-1002-contract-clause-libraries-and-statutory-compliance-tagging/",
+      "title": "PRC-1002 - Contract Clause Libraries and Statutory Compliance Tagging",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Contract Clause Libraries and Statutory Compliance Tagging Drafting and auditing legal agreements requires maintaining standardized clause libraries and cross-referencing statutory authorities (such as U.S. Code sections and administrative regulations). Proctor catalogs contract templates and compliance tags. Compliance Invariants * **Modular Clause Tagging:** Reusable legal clauses (indemnity, limitation of liability, governing law) maintain version-controlled snippet repositories. * **Statutory Cross-Reference Validation:** Agreement clauses link explicitly to governing legal statutes and administrative codes. * **Obligation Tracking:** Contractual milestones and performance obligations pair with automated reminder hooks. Standardized clause libraries eliminate ambiguity and enforce consistent statutory compliance across all agreements. "
+    },
+    {
+      "location": "03-published/proctor/prc-1003-chain-of-custody-logging-and-legal-counsel-dossiers/",
+      "title": "PRC-1003 - Chain of Custody Logging and Legal Counsel Dossiers",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Chain of Custody Logging and Legal Counsel Dossiers Evidentiary integrity and professional representation depend on rigorous chain of custody documentation and counsel contact management. Proctor integrates legal evidence logs directly with personal CRM contact dossiers. Custody Invariants * **Immutable Evidence Ledgers:** Physical and digital evidence transfers record exact timestamps, custodian identifiers, and hash verifications. * **Counsel Contact Mapping:** Opposing counsel, presiding judges, and expert witnesses link to verified contact profiles. * **Confidential Vault Storage:** Sensitive legal strategy documents isolate within encrypted local vault compartments. Strict chain of custody logging protects evidentiary integrity and professional communication standards. "
+    }
+  ]
+}

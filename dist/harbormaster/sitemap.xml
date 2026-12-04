@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://garden.alanwoodyard.com/harbormaster</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1001-the-minimalist-module-adapter-and-loopback-protocol</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1002-loopback-security-boundaries-and-cryptographic-handshakes</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1003-capability-gated-read-access-and-token-scopes</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1004-separating-api-adapters-from-storage-engines</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1005-event-streaming-and-drop-on-lag-ring-buffers</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1006-sandboxed-agent-execution-with-outrigger</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1007-adapter-registry-and-health-diagnostics</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1008-read-only-protocol-invariants</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1009-the-trade-offs-of-loopback-json-rpc</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1010-the-harbormaster-protocol-roadmap</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1011-api-control-planes-and-adapter-layer-architecture</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1012-module-communication-protocols-and-event-dispatching</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbormaster/03-published/harbormaster/hbm-1013-service-health-telemetry-logging-and-circuit-breakers</loc></url>
+</urlset>

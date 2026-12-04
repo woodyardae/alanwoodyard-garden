@@ -10,7 +10,7 @@
 
 Bosun Garden Compiler turns a folder of Markdown notes with YAML frontmatter into a compiled digital-garden vault: pages, links, and tenant slugs. It is the batch compiler Bosun Studio links in process when the studio needs a garden build without shelling out to a hosted publisher.
 
-Fleet entity: `bosun-garden`. Formal name: Bosun Garden Compiler. Tagline: high-performance Rust static compiler for digital garden notes and CommonMark taxonomies. Visibility `internal`. IP status `proprietary`. No `primary_remote` is registered, and this directory is not a git repository.
+Fleet entity: `bosun-garden`. Formal name: Bosun Garden Compiler. Tagline: Rust static compiler for digital garden notes and CommonMark taxonomies. Visibility `internal`. IP status `proprietary`. Git remote `origin`: https://github.com/woodyardae/alanwoodyard-garden.git. Author: Alan Woodyard.
 
 Harvest maturity: working core (2,940 implementation LOC, 552 test LOC).
 

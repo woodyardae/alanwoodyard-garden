@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../../assets/stylesheets/main.css">
+<script src="../../../assets/javascripts/search.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRC-1006 - Interval Timing, Countdown Timers, and Race Starting Sequences</title>
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fff; }
+a { color: #0b57d0; }
+code, pre { font-family: ui-monospace, monospace; }
+pre { overflow: auto; padding: 0.75rem; background: #f4f4f4; }
+.search { margin: 0 0 1.5rem; }
+.backlinks { margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }
+.backlinks summary { cursor: pointer; }
+</style>
+<script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script>
+<script type="application/json" id="search-index">{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "trice",
+      "text": "TRC-1001 - Five-State Checkbox Abstract Syntax Tree Parsers TRC-1002 - Deterministic Evaluation of Nested Task Hierarchies TRC-1003 - Custom Markdown Renderers for Extended Task States TRC-1004 - Watch Rotations, Bell Schedules, and Shipboard Timekeeping TRC-1005 - Marine Chronometer Synchronization and Rate Error Logs TRC-1006 - Interval Timing, Countdown Timers, and Race Starting Sequences"
+    },
+    {
+      "location": "03-published/trice/trc-1001-five-state-checkbox-abstract-syntax-tree-parsers/",
+      "title": "TRC-1001 - Five-State Checkbox Abstract Syntax Tree Parsers",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Five-State Checkbox Abstract Syntax Tree Parsers Standard Markdown task lists support only binary completion states ([ ] and [x]), failing to capture nuanced workflow progression like active execution, delegation, or deferral. The Trice 5-state checkbox specification introduces explicit AST nodes for pending, active, completed, blocked, and cancelled states. Checkbox AST Invariants 1. **Extended Token Mapping:** Parsers recognize custom glyph markers ( [/] , [-] , [?] ) alongside standard indicators. 2. **Deterministic State Transitions:** Invalid state shifts (e.g., jumping directly from cancelled to completed) trigger immediate parser warnings. 3. **Zero-Loss Serialization:** AST round-tripping preserves all inline metadata and sub-task nesting without syntax drift. Advanced checkbox semantics transform passive task lists into programmable project management engines. "
+    },
+    {
+      "location": "03-published/trice/trc-1002-deterministic-evaluation-of-nested-task-hierarchies/",
+      "title": "TRC-1002 - Deterministic Evaluation of Nested Task Hierarchies",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Deterministic Evaluation of Nested Task Hierarchies Nested task trees often suffer from ambiguous parent completion semantics where child progress does not reliably roll up to overarching milestones. Trice applies strict recursive evaluation rules to calculate parent node states deterministically. Hierarchy Evaluation Invariants * **Strict Rollup Rules:** A parent task cannot register as completed until 100% of its child nodes reach terminal states. * **Blocker Propagation:** Any child node marked as blocked automatically cascades a warning state up the entire ancestor tree. * **Immutable State History:** Every state rollup recalculates against an append-only transaction ledger to ensure absolute auditability. Deterministic tree evaluation guarantees project status reports reflect ground truth without manual intervention. "
+    },
+    {
+      "location": "03-published/trice/trc-1003-custom-markdown-renderers-for-extended-task-states/",
+      "title": "TRC-1003 - Custom Markdown Renderers for Extended Task States",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Custom Markdown Renderers for Extended Task States Standard web and desktop Markdown parsers render custom task glyphs as raw unstyled text. Building custom renderer plugins ensures extended checkbox states display with precise visual distinction across user interfaces. Renderer Invariants * **CSS Variable Theming:** Interactive checkbox states map directly to CSS design tokens for seamless light/dark mode adaptation. * **Keyboard Navigation Bindings:** Accessibility wrappers allow operators to cycle task states instantly via localized keyboard shortcuts. * **Strict Sanitization:** Renderer pipelines strip malicious inline scripts before injecting state icons into the DOM. Custom renderers bridge the gap between raw document markup and rich interactive workspace tooling. "
+    },
+    {
+      "location": "03-published/trice/trc-1004-watch-rotations-bell-schedules-and-shipboard-timekeeping/",
+      "title": "TRC-1004 - Watch Rotations, Bell Schedules, and Shipboard Timekeeping",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Watch Rotations, Bell Schedules, and Shipboard Timekeeping Managing shipboard watch rotations, traditional bell schedules, and UTC time synchronization is essential for offshore watchstanding and passage coordination. Trice structures marine timekeeping protocols around durable Markdown dossiers. Watch Invariants 1. **Traditional Watch Rotations:** Standard watch schedules (Dog Watches, Morning, Middle, Dog, First) distribute deck duties evenly among crew members. 2. **Shipboard Bell Sequences:** Half-hourly bell strikes mark the progression of watches across a 4-hour rotation cycle. 3. **UTC and Local Time Sinks:** Chronometer logs cross-reference universal coordinated time (UTC) with local navigation datums. Disciplined watch rotations and timekeeping maintain operational alertness and navigational precision during offshore voyages. "
+    },
+    {
+      "location": "03-published/trice/trc-1005-marine-chronometer-synchronization-and-rate-error-logs/",
+      "title": "TRC-1005 - Marine Chronometer Synchronization and Rate Error Logs",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Marine Chronometer Synchronization and Rate Error Logs Maintaining absolute accuracy in celestial navigation requires tracking marine chronometer rate errors, temperature drift coefficients, and radio time signal synchronizations. Trice indexes chronometer calibration logs. Chronometer Invariants * **Daily Rate Error Tracking:** Comparing mechanical or quartz chronometer drift against WWV or GPS time ticks computes exact daily rate errors. * **Temperature Compensation Sinks:** Recording environmental temperature extremes isolates rate fluctuations caused by thermal expansion. * **Longitude Determination Audits:** Precise timekeeping errors multiply directly into celestial longitude position line corrections. Rigorous chronometer synchronization ensures reliable celestial position fixes when electronic navigation aids fail. "
+    },
+    {
+      "location": "03-published/trice/trc-1006-interval-timing-countdown-timers-and-race-starting-sequences/",
+      "title": "TRC-1006 - Interval Timing, Countdown Timers, and Race Starting Sequences",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Interval Timing, Countdown Timers, and Race Starting Sequences Executing precise racing start sequences, engine service intervals, and navigation leg timing requires reliable interval timers and acoustic warning signals. Trice structures racing start timing protocols. Interval Invariants * **Starting Sequence Synchronization:** Multi-class starting flags and sound signals pair with synchronized acoustic countdown timers. * **Engine Service Hour Tracking:** Running-hour intervals schedule oil changes, filter replacements, and impeller inspections. * **Navigation Leg Split Timings:** Recording waypoint split times calculates actual versus projected course VMG (Velocity Made Good). Precise interval timing optimizes competitive racing starts and engine maintenance schedules. "
+    }
+  ]
+}
+</script>
+<script type="application/json" id="hugo-index">[
+  {
+    "title": "trice",
+    "permalink": "https://garden.alanwoodyard.com/trice",
+    "content": "TRC-1001 - Five-State Checkbox Abstract Syntax Tree Parsers TRC-1002 - Deterministic Evaluation of Nested Task Hierarchies TRC-1003 - Custom Markdown Renderers for Extended Task States TRC-1004 - Watch Rotations, Bell Schedules, and Shipboard Timekeeping TRC-1005 - Marine Chronometer Synchronization and Rate Error Logs TRC-1006 - Interval Timing, Countdown Timers, and Race Starting Sequences"
+  },
+  {
+    "title": "TRC-1001 - Five-State Checkbox Abstract Syntax Tree Parsers",
+    "permalink": "https://garden.alanwoodyard.com/trice/03-published/trice/trc-1001-five-state-checkbox-abstract-syntax-tree-parsers",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Five-State Checkbox Abstract Syntax Tree Parsers Standard Markdown task lists support only binary completion states ([ ] and [x]), failing to capture nuanced workflow progression like active execution, delegation, or deferral. The Trice 5-state checkbox specification introduces explicit AST nodes for pending, active, completed, blocked, and cancelled states. Checkbox AST Invariants 1. **Extended Token Mapping:** Parsers recognize custom glyph markers ( [/] , [-] , [?] ) alongside standard indicators. 2. **Deterministic State Transitions:** Invalid state shifts (e.g., jumping directly from cancelled to completed) trigger immediate parser warnings. 3. **Zero-Loss Serialization:** AST round-tripping preserves all inline metadata and sub-task nesting without syntax drift. Advanced checkbox semantics transform passive task lists into programmable project management engines. "
+  },
+  {
+    "title": "TRC-1002 - Deterministic Evaluation of Nested Task Hierarchies",
+    "permalink": "https://garden.alanwoodyard.com/trice/03-published/trice/trc-1002-deterministic-evaluation-of-nested-task-hierarchies",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Deterministic Evaluation of Nested Task Hierarchies Nested task trees often suffer from ambiguous parent completion semantics where child progress does not reliably roll up to overarching milestones. Trice applies strict recursive evaluation rules to calculate parent node states deterministically. Hierarchy Evaluation Invariants * **Strict Rollup Rules:** A parent task cannot register as completed until 100% of its child nodes reach terminal states. * **Blocker Propagation:** Any child node marked as blocked automatically cascades a warning state up the entire ancestor tree. * **Immutable State History:** Every state rollup recalculates against an append-only transaction ledger to ensure absolute auditability. Deterministic tree evaluation guarantees project status reports reflect ground truth without manual intervention. "
+  },
+  {
+    "title": "TRC-1003 - Custom Markdown Renderers for Extended Task States",
+    "permalink": "https://garden.alanwoodyard.com/trice/03-published/trice/trc-1003-custom-markdown-renderers-for-extended-task-states",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Custom Markdown Renderers for Extended Task States Standard web and desktop Markdown parsers render custom task glyphs as raw unstyled text. Building custom renderer plugins ensures extended checkbox states display with precise visual distinction across user interfaces. Renderer Invariants * **CSS Variable Theming:** Interactive checkbox states map directly to CSS design tokens for seamless light/dark mode adaptation. * **Keyboard Navigation Bindings:** Accessibility wrappers allow operators to cycle task states instantly via localized keyboard shortcuts. * **Strict Sanitization:** Renderer pipelines strip malicious inline scripts before injecting state icons into the DOM. Custom renderers bridge the gap between raw document markup and rich interactive workspace tooling. "
+  },
+  {
+    "title": "TRC-1004 - Watch Rotations, Bell Schedules, and Shipboard Timekeeping",
+    "permalink": "https://garden.alanwoodyard.com/trice/03-published/trice/trc-1004-watch-rotations-bell-schedules-and-shipboard-timekeeping",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Watch Rotations, Bell Schedules, and Shipboard Timekeeping Managing shipboard watch rotations, traditional bell schedules, and UTC time synchronization is essential for offshore watchstanding and passage coordination. Trice structures marine timekeeping protocols around durable Markdown dossiers. Watch Invariants 1. **Traditional Watch Rotations:** Standard watch schedules (Dog Watches, Morning, Middle, Dog, First) distribute deck duties evenly among crew members. 2. **Shipboard Bell Sequences:** Half-hourly bell strikes mark the progression of watches across a 4-hour rotation cycle. 3. **UTC and Local Time Sinks:** Chronometer logs cross-reference universal coordinated time (UTC) with local navigation datums. Disciplined watch rotations and timekeeping maintain operational alertness and navigational precision during offshore voyages. "
+  },
+  {
+    "title": "TRC-1005 - Marine Chronometer Synchronization and Rate Error Logs",
+    "permalink": "https://garden.alanwoodyard.com/trice/03-published/trice/trc-1005-marine-chronometer-synchronization-and-rate-error-logs",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Marine Chronometer Synchronization and Rate Error Logs Maintaining absolute accuracy in celestial navigation requires tracking marine chronometer rate errors, temperature drift coefficients, and radio time signal synchronizations. Trice indexes chronometer calibration logs. Chronometer Invariants * **Daily Rate Error Tracking:** Comparing mechanical or quartz chronometer drift against WWV or GPS time ticks computes exact daily rate errors. * **Temperature Compensation Sinks:** Recording environmental temperature extremes isolates rate fluctuations caused by thermal expansion. * **Longitude Determination Audits:** Precise timekeeping errors multiply directly into celestial longitude position line corrections. Rigorous chronometer synchronization ensures reliable celestial position fixes when electronic navigation aids fail. "
+  },
+  {
+    "title": "TRC-1006 - Interval Timing, Countdown Timers, and Race Starting Sequences",
+    "permalink": "https://garden.alanwoodyard.com/trice/03-published/trice/trc-1006-interval-timing-countdown-timers-and-race-starting-sequences",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Interval Timing, Countdown Timers, and Race Starting Sequences Executing precise racing start sequences, engine service intervals, and navigation leg timing requires reliable interval timers and acoustic warning signals. Trice structures racing start timing protocols. Interval Invariants * **Starting Sequence Synchronization:** Multi-class starting flags and sound signals pair with synchronized acoustic countdown timers. * **Engine Service Hour Tracking:** Running-hour intervals schedule oil changes, filter replacements, and impeller inspections. * **Navigation Leg Split Timings:** Recording waypoint split times calculates actual versus projected course VMG (Velocity Made Good). Precise interval timing optimizes competitive racing starts and engine maintenance schedules. "
+  }
+]
+</script>
+
+</head>
+<body data-site-root="../../../">
+<form class="search" role="search">
+<label for="garden-search">Search</label>
+<input id="garden-search" type="search" name="q" autocomplete="off">
+<ul id="garden-search-results"></ul>
+</form>
+<article data-path="03 Published/trice/TRC-1006 - Interval Timing, Countdown Timers, and Race Starting Sequences.md">
+<div class="public">
+<p>&gt; **Living Document Notice** &gt; *Staged 2026-09-28.* Living revisions and interconnected notes live in the <a href="https://garden.bosunpkm.com/03-Published/trice/interval-timing-countdown-timers-and-race-starting-sequences">Bosun PKM Garden</a>.</p>
+<h1>Interval Timing, Countdown Timers, and Race Starting Sequences</h1>
+<p>Executing precise racing start sequences, engine service intervals, and navigation leg timing requires reliable interval timers and acoustic warning signals. Trice structures racing start timing protocols.</p>
+<h3>Interval Invariants</h3>
+<p>* **Starting Sequence Synchronization:** Multi-class starting flags and sound signals pair with synchronized acoustic countdown timers. * **Engine Service Hour Tracking:** Running-hour intervals schedule oil changes, filter replacements, and impeller inspections. * **Navigation Leg Split Timings:** Recording waypoint split times calculates actual versus projected course VMG (Velocity Made Good).</p>
+<p>Precise interval timing optimizes competitive racing starts and engine maintenance schedules.</p>
+</div>
+<section class="backlinks" data-cut="below">
+<details>
+<summary>Backlinks</summary>
+* **Directus Target**: trice-blog
+* **Garden Source Reference**: [[MOC - Trice Timekeeping Engine]], [[MOC - Tactician Racing Engine]], [[TAC-1001 - Starting Line Playbooks]]
+</details>
+</section>
+</article>
+</body>
+</html>

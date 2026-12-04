@@ -8,6 +8,23 @@ const publishedDir = path.join(vaultPath, "03 Published");
 const distDir = path.join(repoRoot, "dist");
 const compilerBin = path.join(repoRoot, "target", "release", "bosun-garden.exe");
 
+// Slugs stay as directory names. the_sweatshop is frozen until after 2026-12-09.
+const DISPLAY_NAMES = {
+  galley: "galley",
+  freemydata: "FreeMyData",
+  seewhatsticks: "SeeWhatSticks",
+};
+
+function isMeridianTenant(name) {
+  const slug = String(name || "").toLowerCase();
+  return slug === "meridian" || slug.startsWith("meridian-") || slug.endsWith("-meridian");
+}
+
+function tenantLabel(slug) {
+  if (slug === "the_sweatshop") return slug;
+  return DISPLAY_NAMES[slug] || slug;
+}
+
 console.log(">>> [1/4] Preparing dist directory...");
 if (fs.existsSync(distDir)) {
   fs.rmSync(distDir, { recursive: true, force: true });
@@ -24,6 +41,12 @@ let skippedCount = 0;
 const start = Date.now();
 
 for (const tenant of tenantCandidates) {
+  if (isMeridianTenant(tenant)) {
+    console.log(`[-] Skipping isolated tenant: ${tenant}`);
+    skippedCount++;
+    continue;
+  }
+
   const tenantPath = path.join(publishedDir, tenant);
   // Verify tenant directory contains at least one markdown file
   const hasMarkdown = fs.readdirSync(tenantPath, { recursive: true })
@@ -56,13 +79,14 @@ console.log(`\nCompilation completed: ${compiledCount} tenants built, ${skippedC
 
 console.log(">>> [3/4] Generating root index and edge security headers...");
 const tenantDirs = fs.readdirSync(distDir, { withFileTypes: true })
-  .filter(d => d.isDirectory() && !d.name.startsWith("_"))
+  .filter(d => d.isDirectory() && !d.name.startsWith("_") && !isMeridianTenant(d.name))
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const tenantCards = tenantDirs.map(d => {
   const count = fs.readdirSync(path.join(distDir, d.name), { recursive: true })
     .filter(f => typeof f === "string" && f.endsWith(".html")).length;
-  return `    <a href="/${d.name}/" class="tenant-row"><span class="tenant-slug">/${d.name}</span><span class="tenant-count">${count} pages</span><span class="tenant-status">ACTIVE</span></a>`;
+  const label = tenantLabel(d.name);
+  return `    <a href="/${d.name}/" class="tenant-row"><span class="tenant-slug">${label}</span><span class="tenant-count">${count} pages</span><span class="tenant-status">ACTIVE</span></a>`;
 }).join("\n");
 
 const rootHtml = `<!DOCTYPE html>
@@ -96,16 +120,16 @@ const rootHtml = `<!DOCTYPE html>
     <header>
       <div class="meta-line"><span>SOVEREIGN ESTATE // DIGITAL GARDEN INGRESS</span><span>NODE: KATY-TX // ORIGIN: garden.alanwoodyard.com</span></div>
       <h1>DIGITAL GARDEN FLEET DIRECTORY</h1>
-      <p class="subtitle">Multi-tenant Rowan CST compiler output. Sovereign digital garden network.</p>
+      <p class="subtitle">Notes compiled for the garden fleet by bosun-garden. Alan Woodyard.</p>
     </header>
     <main class="tenant-grid">\n${tenantCards}\n    </main>
-    <footer><span>RETURN TO APEX: <a href="https://alanwoodyard.com">alanwoodyard.com</a></span><span>ENGINE: bosun-garden // HOSTED ON CLOUDFLARE EDGE</span></footer>
+    <footer><span>Alan Woodyard. <a href="https://alanwoodyard.com">alanwoodyard.com</a></span><span>ENGINE: bosun-garden</span></footer>
   </div>
 </body>
 </html>`;
 fs.writeFileSync(path.join(distDir, "index.html"), rootHtml, "utf8");
 
-const notFoundHtml = `<!DOCTYPE html><html><head><title>404</title><script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script><style>body{background:#09090b;color:#71717a;font-family:ui-monospace,monospace;font-size:13px;padding:48px;}a{color:#22c55e;text-decoration:none;}</style></head><body><p>[404 // UNROUTED NOTE]</p><p style="margin-top:8px;"><a href="/">? RETURN TO GARDEN INDEX</a></p></body></html>`;
+const notFoundHtml = `<!DOCTYPE html><html><head><title>404</title><script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script><style>body{background:#09090b;color:#71717a;font-family:ui-monospace,monospace;font-size:13px;padding:48px;}a{color:#22c55e;text-decoration:none;}</style></head><body><p>404. This note is not routed.</p><p style="margin-top:8px;"><a href="/">Return to the garden index</a></p><p>Alan Woodyard</p></body></html>`;
 fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
 
 const headers = `/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n`;

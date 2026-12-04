@@ -74,7 +74,7 @@ pub fn emit_page(
         html.push_str(BACKLINK_CLOSE);
         html.push('\n');
     }
-    html.push_str("</article>\n</body>\n</html>\n");
+    html.push_str("</article>\n<footer><p>Alan Woodyard</p></footer>\n</body>\n</html>\n");
 
     let public_html = public_html_region(&html).ok_or_else(|| CompileError::CutLine {
         path: relative_path.to_string(),
@@ -331,6 +331,8 @@ mod tests {
         assert!(backlink.contains("<details>"));
         assert!(backlink.contains("<summary>Backlinks</summary>"));
         assert!(html.contains("<style>"));
+        assert!(html.contains("<footer><p>Alan Woodyard</p></footer>"));
+        assert!(!public.contains("Alan Woodyard"));
         assert!(html.contains("id=\"search-index\""));
         assert!(html.contains("id=\"garden-search\""));
     }

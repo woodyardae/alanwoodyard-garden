@@ -1,0 +1,29 @@
+{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "registry",
+      "text": "REG-1001 - Civic Bureaucracy, Tax Filings, and Assessment Records REG-1002 - Government Identification, Passports, and Travel Credentials REG-1003 - Municipal Permits, Professional Licenses, and Regulatory Filings"
+    },
+    {
+      "location": "03-published/registry/reg-1001-civic-bureaucracy-tax-filings-and-assessment-records/",
+      "title": "REG-1001 - Civic Bureaucracy, Tax Filings, and Assessment Records",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Civic Bureaucracy, Tax Filings, and Assessment Records Managing annual tax returns, municipal property assessments, and civic compliance filings requires rigorous document tracking and secure archival storage. Registry structures official civic records around clean plain-text Markdown frontmatter and verifiable financial ledgers. Civic Invariants 1. **Tax Return Archival Standards:** Federal and state tax returns serialize into encrypted local storage with complete supporting schedules. 2. **Property Assessment Logs:** Municipal tax assessments, deed recordings, and valuation histories maintain permanent chronological files. 3. **Compliance Audit Trails:** Civic filing receipts and confirmation numbers link directly to financial ledgers and calendar reminders. Structured civic record management eliminates filing delays and protects essential legal documentation. "
+    },
+    {
+      "location": "03-published/registry/reg-1002-government-identification-passports-and-travel-credentials/",
+      "title": "REG-1002 - Government Identification, Passports, and Travel Credentials",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Government Identification, Passports, and Travel Credentials Tracking government-issued identification—such as passports, driver licenses, global entry cards, and professional credentials—demands proactive expiration monitoring and secure metadata storage. Registry catalogs official identification credentials. Identification Invariants * **Credential Expiration Tracking:** Passport and license renewal deadlines tie directly into task management and calendar notification systems. * **Secure Metadata Sinks:** Credential serial numbers, issue dates, and issuing authorities isolate within encrypted local vault compartments. * **Travel Document Audits:** Visa stamps and international entry records cross-reference Wayfinder travel itineraries. Proactive identification tracking prevents travel disruptions and ensures seamless credential renewals. "
+    },
+    {
+      "location": "03-published/registry/reg-1003-municipal-permits-professional-licenses-and-regulatory-filings/",
+      "title": "REG-1003 - Municipal Permits, Professional Licenses, and Regulatory Filings",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Municipal Permits, Professional Licenses, and Regulatory Filings Maintaining operational compliance for properties, vessels, and professional practices requires tracking municipal building permits, operating licenses, and regulatory inspection certificates. Registry structures permit and license portfolios. Permit Invariants * **Operating License Registers:** Professional and commercial licenses record active status, renewal cycles, and governing agency contacts. * **Building and Vessel Permit Sinks:** Construction permits, zoning approvals, and marine inspection certificates serialize into searchable vaults. * **Inspection Schedule Tracking:** Routine regulatory audit dates pair with automated calendar alert hooks. Comprehensive permit tracking ensures continuous regulatory compliance and lawful operations. "
+    }
+  ]
+}

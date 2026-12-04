@@ -244,7 +244,7 @@ fn write_json(value: &Value) -> Result<(), CliError> {
     write_json_line(&mut stdout, value)
 }
 
-/// One JSON object, one newline, then flush — GUI clients read events as they land.
+/// One JSON object, one newline, then flush. GUI clients read events as they land.
 fn write_json_line<W: Write>(out: &mut W, value: &Value) -> Result<(), CliError> {
     let line = serde_json::to_string(value).map_err(|err| CliError::Telemetry(err.to_string()))?;
     writeln!(out, "{line}")?;

@@ -1,0 +1,29 @@
+{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "the-glass",
+      "text": "GLS-1001 - Barometric Pressure Logging and Torricellian Column Telemetry GLS-1002 - Tidal Current Forecasting and NOAA API Telemetry Ingestion GLS-1003 - Microclimate Weather Stations and Ambient Sensor Arrays"
+    },
+    {
+      "location": "03-published/the-glass/gls-1001-barometric-pressure-logging-and-torricellian-column-telemetry/",
+      "title": "GLS-1001 - Barometric Pressure Logging and Torricellian Column Telemetry",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Barometric Pressure Logging and Torricellian Column Telemetry Monitoring atmospheric pressure trends, microclimate changes, and impending weather fronts requires continuous barometric logging. The Glass structures atmospheric telemetry around Torricellian column principles and isobaric contour charts. Meteorological Invariants 1. **Torricellian Pressure Standards:** Barometric readings record millibar (hPa) fluctuations and barometric tendency trends over rolling 24-hour windows. 2. **Isobaric Contour Mapping:** Pressure logs tie directly to regional weather map grids and isobaric front overlays. 3. **Sensor Calibration Sinks:** Local barometer hardware logs cross-reference official NOAA station baselines to eliminate drift. Continuous barometric logging provides reliable local forecasting and storm warning detection. "
+    },
+    {
+      "location": "03-published/the-glass/gls-1002-tidal-current-forecasting-and-noaa-api-telemetry-ingestion/",
+      "title": "GLS-1002 - Tidal Current Forecasting and NOAA API Telemetry Ingestion",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Tidal Current Forecasting and NOAA API Telemetry Ingestion Navigating coastal waters and tidal estuaries demands precise harmonic tidal predictions and current velocity logs. The Glass ingests NOAA tidal telemetry API data and structures local tide station forecasts. Tidal Invariants * **Harmonic Station Mapping:** Coastal coordinates link to official NOAA tide and current prediction stations. * **High and Low Water Serialization:** Daily tidal extremes serialize into clean YAML frontmatter arrays for offline navigation planning. * **Current Velocity Thresholds:** Maximum flood and ebb current intervals record speed vectors for safe harbor passage. Rigorous tidal telemetry ingestion ensures safe maritime transit across complex coastal waterways. "
+    },
+    {
+      "location": "03-published/the-glass/gls-1003-microclimate-weather-stations-and-ambient-sensor-arrays/",
+      "title": "GLS-1003 - Microclimate Weather Stations and Ambient Sensor Arrays",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Microclimate Weather Stations and Ambient Sensor Arrays Tracking local weather conditions at homestead or expedition sites requires robust ambient sensor arrays measuring temperature, relative humidity, dew point, and wind vectors. The Glass indexes microclimate telemetry logs. Ambient Invariants * **Multi-Sensor Telemetry Logs:** Sensor stations record temperature, humidity, and barometric pressure at regular interval timestamps. * **Dew Point and Heat Index Calculations:** Derived meteorological indices compute automatically from raw temperature and humidity feeds. * **Hardware Integration Sinks:** Weather station nodes integrate with local microcontroller and electronics lab benches for real-time monitoring. Comprehensive microclimate tracking establishes localized weather patterns and environmental baselines. "
+    }
+  ]
+}

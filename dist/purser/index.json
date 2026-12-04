@@ -1,0 +1,22 @@
+[
+  {
+    "title": "purser",
+    "permalink": "https://garden.alanwoodyard.com/purser",
+    "content": "PUR-1001 - SaaS Subscriptions, Recurring Outlays, and Budget Audits PUR-1002 - Domain Name Registrations and SSL Certificate Expiries PUR-1003 - Hardware Warranties, Service Contracts, and Vendor SLAs"
+  },
+  {
+    "title": "PUR-1001 - SaaS Subscriptions, Recurring Outlays, and Budget Audits",
+    "permalink": "https://garden.alanwoodyard.com/purser/03-published/purser/pur-1001-saas-subscriptions-recurring-outlays-and-budget-audits",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . SaaS Subscriptions, Recurring Outlays, and Budget Audits Managing recurring software subscriptions, cloud hosting retainers, and recurring vendor outlays requires continuous tracking and periodic cost audits. Purser structures software contracts and subscription ledgers around clean markdown frontmatter and financial ledgers. Subscription Invariants 1. **Recurring Outlay Audits:** Monthly and annual software retainers serialize into structured cost ledgers to prevent unmonitored subscription creep. 2. **Renewal Date Tracking:** Contract expiration and auto-renewal dates pair directly with calendar notification hooks. 3. **Financial Ledger Integration:** Subscription charges reconcile directly against Quartermaster personal finance accounts. Structured subscription management provides absolute visibility over recurring software expenses and vendor outlays. "
+  },
+  {
+    "title": "PUR-1002 - Domain Name Registrations and SSL Certificate Expiries",
+    "permalink": "https://garden.alanwoodyard.com/purser/03-published/purser/pur-1002-domain-name-registrations-and-ssl-certificate-expiries",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Domain Name Registrations and SSL Certificate Expiries Securing domain portfolios, registrar bindings, and SSL/TLS certificate lifespans is essential for uninterrupted web publishing and brand integrity. Purser tracks domain registry metadata and certificate renewal timelines. Domain Invariants * **Registrar and DNS Mapping:** Domain assets record registrar accounts, DNS provider configurations, and auto-renew status. * **SSL Expiry Monitoring:** Certificate validity periods tie into automated warning triggers to prevent service outages. * **Portfolio Valuation Tracking:** Domain asset inventories record acquisition costs, renewal timelines, and holding structures. Comprehensive domain management ensures zero downtime across web properties and publication endpoints. "
+  },
+  {
+    "title": "PUR-1003 - Hardware Warranties, Service Contracts, and Vendor SLAs",
+    "permalink": "https://garden.alanwoodyard.com/purser/03-published/purser/pur-1003-hardware-warranties-service-contracts-and-vendor-slas",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Hardware Warranties, Service Contracts, and Vendor SLAs Tracking hardware warranties, equipment service contracts, and vendor service-level agreements (SLAs) guarantees timely support and replacement coverage when operational gear fails. Purser catalogs warranty terms and vendor commitments. Warranty Invariants * **Equipment Warranty Registers:** Laptops, servers, and vessel electronics record purchase dates, warranty coverage limits, and serial numbers. * **Vendor SLA Tracking:** Software and hardware vendor support agreements log response time commitments and escalation paths. * **Physical Inventory Linking:** Warranty records connect directly to Supercargo equipment inventories and Supercargo asset tags. Rigorous warranty and SLA tracking protects capital investments and ensures rapid vendor accountability. "
+  }
+]

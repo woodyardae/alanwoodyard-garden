@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://garden.alanwoodyard.com/quartermaster</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1001-plain-text-accounting-double-entry-invariants-in-commonmark-envelopes</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1002-beancount-syntax-integration-via-tree-sitter-in-memory-asts</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1003-deterministic-fifo-lot-tracking-for-multi-currency-balances</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1004-automated-bank-csv-liberation-and-parsing-pipelines</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1005-cryptographic-invoice-and-receipt-matching-using-sha-256-cas</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1006-tax-lot-manifest-generation-and-depreciation-accounting-in-duckdb</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1007-sub-millisecond-balance-queries-via-cli-stdio-json-rpc</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1008-cold-storage-ledger-preservation-on-write-once-optical-media</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1009-private-net-worth-projections-without-third-party-cloud-relays</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/05-quartermaster/qtm-1010-liberating-proprietary-finance-silos-deconstructing-quicken-and-ynab-exports</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1001-fleet-operations-on-modest-hardware</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1002-inventory-before-orchestration-hardware-manifests-vs-cmdb-bloat</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1003-the-anatomy-of-a-node-manifest-cpu-storage-pcie-and-network-interface-yaml-schema</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1004-bootstrapping-nodes-without-ansible-bloat-posix-shell-ssh-keys-nftables-baseline</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1005-tracking-storage-wear-and-nvme-health-parsing-smart-tbw-percentage-used-replacement-triggers</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1006-secret-distribution-via-plain-files-age-asymmetric-encryption-posix-permission-baselines</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1007-informing-harbormaster-of-node-ceilings-exposing-memory-and-bus-topology-to-the-scheduler</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1008-hydrating-crow-s-nest-monitoring-targets-compiling-prometheus-scrape-configs-from-manifests</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1009-out-of-band-access-and-emergency-recovery-ipmi-boundaries-serial-over-lan-netboot-rescue</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/quartermaster/03-published/quartermaster/qtm-1010-the-reality-of-configuration-drift-kernel-updates-hotfix-drift-and-reconciling-manifests</loc></url>
+</urlset>
