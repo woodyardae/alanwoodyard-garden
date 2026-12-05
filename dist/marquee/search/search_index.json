@@ -1,0 +1,29 @@
+{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "marquee",
+      "text": "MRQ-1001 - Video Timeline Assembly and OpenTimelineIO Interoperability MRQ-1002 - Raw Footage Rush Bins and Color Space Metadata Pipelines MRQ-1003 - Motion Graphics End Slates and Typography Hierarchy"
+    },
+    {
+      "location": "03-published/marquee/mrq-1001-video-timeline-assembly-and-opentimelineio-interoperability/",
+      "title": "MRQ-1001 - Video Timeline Assembly and OpenTimelineIO Interoperability",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Video Timeline Assembly and OpenTimelineIO Interoperability Managing multi-cam video edits, cuts, and sequences across disparate NLE software requires standardized timeline exchange formats. Marquee structures video production logs and cut assemblies around OpenTimelineIO (OTIO) specifications. Timeline Invariants 1. **Open Standard Interoperability:** Cut lists and track sequences serialize into OTIO JSON format, avoiding proprietary vendor lock-in. 2. **Timecode-Accurate Frontmatter:** In and out timecode points, frame rates (23.976, 24, 60fps), and resolution flags anchor directly in YAML frontmatter. 3. **Content-Addressed Media Links:** Video clips reference immutable SHA-256 source files to ensure project reproducibility across machines. OpenTimelineIO-backed markdown manifests guarantee lifelong edit portability across editing platforms. "
+    },
+    {
+      "location": "03-published/marquee/mrq-1002-raw-footage-rush-bins-and-color-space-metadata-pipelines/",
+      "title": "MRQ-1002 - Raw Footage Rush Bins and Color Space Metadata Pipelines",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Raw Footage Rush Bins and Color Space Metadata Pipelines Organizing high-resolution raw camera rushes (ProRes RAW, Blackmagic RAW, 4K/8K DCI) demands rigorous bin indexing and color space tracking. Marquee catalogs raw media assets alongside camera metadata and look-up tables. Metadata Invariants * **Resolution and Codec Standards:** Clips record exact container profiles, compression codecs, and sensor frame rates. * **Color Gamut Management:** Color space flags (Rec.709, Rec.2020, DaVinci Wide Gamut, ACEScct) ensure accurate color pipeline handoffs. * **Immutable Rush Bins:** Physical storage folders cross-reference card dump verification hashes to prevent dropped frames or corrupted rushes. Rigorous rush logging streamlines the transition from camera card dumps to final color grading suites. "
+    },
+    {
+      "location": "03-published/marquee/mrq-1003-motion-graphics-end-slates-and-typography-hierarchy/",
+      "title": "MRQ-1003 - Motion Graphics End Slates and Typography Hierarchy",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Motion Graphics End Slates and Typography Hierarchy Professional video productions require consistent motion graphics, lower thirds, and closing credit rollups. Marquee indexes typography hierarchies, font rendering specifications, and roll durations for all generated video overlays. Graphics Invariants * **Vector Asset References:** Motion graphics elements link directly to source SVG and vector animation templates. * **Standardized Typography Rules:** Title sequences enforce strict point sizes, tracking rules, and licensed font families. * **Duration Calculation:** Roll lengths calibrate automatically against background audio track lengths to maintain precise pacing. Systematic motion graphics logging ensures brand consistency and professional polish across all video outputs. "
+    }
+  ]
+}

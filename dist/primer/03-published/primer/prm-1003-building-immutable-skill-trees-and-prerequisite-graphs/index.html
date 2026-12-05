@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../../assets/stylesheets/main.css">
+<script src="../../../assets/javascripts/search.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRM-1003 - Building Immutable Skill Trees and Prerequisite Graphs</title>
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fff; }
+a { color: #0b57d0; }
+code, pre { font-family: ui-monospace, monospace; }
+pre { overflow: auto; padding: 0.75rem; background: #f4f4f4; }
+.search { margin: 0 0 1.5rem; }
+.backlinks { margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }
+.backlinks summary { cursor: pointer; }
+</style>
+<script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script>
+<script type="application/json" id="search-index">{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "primer",
+      "text": "PRM-1001 - Spaced Repetition Algorithms and FSRS Intervals in Plain Text PRM-1002 - Cloze Deletion and Semantic AST Parsing for Technical Syllabi PRM-1003 - Building Immutable Skill Trees and Prerequisite Graphs PRM-1004 - Spaced Repetition Algorithms for Long-Term Retention PRM-1005 - Hierarchical Skill Trees and Mastery Progression PRM-1006 - Local Knowledge Ingestion and Curriculum Synthesis"
+    },
+    {
+      "location": "03-published/primer/prm-1001-spaced-repetition-algorithms-and-fsrs-intervals-in-plain-text/",
+      "title": "PRM-1001 - Spaced Repetition Algorithms and FSRS Intervals in Plain Text",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Spaced Repetition Algorithms and FSRS Intervals in Plain Text Acquiring complex technical domains requires moving beyond passive reading into active recall governed by mathematically rigorous review intervals. Storing flashcard states in plain-text markdown allows learners to audit their own cognitive retention curves without relying on closed-source SRS software. FSRS Retention Invariants 1. **Free Spaced Repetition Scheduling:** Intervals compute memory stability and difficulty ratings via transparent decay formulas. 2. **Local Card AST Storage:** Cards maintain state variables ( stability , difficulty , reps , lapses ) inside YAML frontmatter blocks. 3. **Graph-Linked Prerequisite Trees:** Flashcards link directly to foundational MOC nodes, ensuring conceptual dependencies resolve prior to advanced drills. Plain-text spaced repetition ensures lifelong skill retention remains entirely under local control. "
+    },
+    {
+      "location": "03-published/primer/prm-1002-cloze-deletion-and-semantic-ast-parsing-for-technical-syllabi/",
+      "title": "PRM-1002 - Cloze Deletion and Semantic AST Parsing for Technical Syllabi",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Cloze Deletion and Semantic AST Parsing for Technical Syllabi Constructing durable curriculum syllabi requires embedding testable assertions directly inside reference notes using standardized cloze syntax. Parsers compile these markdown files into interactive flashcard streams on the fly. Cloze Syntax Invariants * **Inline Deletion Markers:** Braced expressions ( ==target concept== ) denote automatic fill-in-the-blank extraction targets during compilation. * **Abstract Syntax Tree Indexing:** The Marlinspike parser indexes all cloze nodes into a local SQLite database for instant retrieval. * **Contextual Transclusion:** Flashcard reviews pull surrounding paragraphs as contextual hints without breaking atomic note boundaries. Embedding active recall mechanisms inside standard notes bridges the gap between reference archiving and active learning. "
+    },
+    {
+      "location": "03-published/primer/prm-1003-building-immutable-skill-trees-and-prerequisite-graphs/",
+      "title": "PRM-1003 - Building Immutable Skill Trees and Prerequisite Graphs",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Building Immutable Skill Trees and Prerequisite Graphs Linear textbook chapters force rigid progression models that ignore individual learner competencies and knowledge gaps. Graph-based skill trees connect atomic concepts via directed acyclic edges, allowing dynamic curriculum routing. Skill Graph Invariants * **Directed Acyclic Edges:** Notes declare explicit prerequisite requirements via incoming wikilinks ( prerequisites: Concept A ). * **Unlock Condition Evaluation:** Advanced topics remain locked until underlying card stability metrics exceed threshold tolerances. * **Personalized Remediation Paths:** Lapsed reviews automatically trigger review queues for foundational prerequisite nodes. Graph-driven education adapts to the learner's actual cognitive state rather than arbitrary chapter boundaries. "
+    },
+    {
+      "location": "03-published/primer/prm-1004-spaced-repetition-algorithms-for-long-term-retention/",
+      "title": "PRM-1004 - Spaced Repetition Algorithms for Long-Term Retention",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Spaced Repetition Algorithms for Long-Term Retention Default human memory decay curves rapidly erode unreinforced knowledge within days of initial acquisition. Implementing rigorous spaced repetition scheduling—such as modified SM-2 algorithms—transforms ephemeral study sessions into durable, permanent cognitive structures. Repetition Invariants 1. **Interval Scaling:** Review intervals expand exponentially based on user recall rating accuracy. 2. **Deterministic Scheduling:** Due dates calculate locally without relying on cloud synchronization servers or telemetry tracking. 3. **Card Atomicity:** Each learning card isolates a single discrete fact or conceptual invariant to prevent cognitive crowding. Structured review loops ensure high-value technical and operational knowledge remains permanently accessible. "
+    },
+    {
+      "location": "03-published/primer/prm-1005-hierarchical-skill-trees-and-mastery-progression/",
+      "title": "PRM-1005 - Hierarchical Skill Trees and Mastery Progression",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Hierarchical Skill Trees and Mastery Progression Linear task lists fail to represent complex skill acquisition paths where foundational competencies are strict prerequisites for advanced operational capabilities. Hierarchical skill trees map dependencies visually and logically across multi-disciplinary domains. Skill Tree Invariants * **Strict Prerequisite Locking:** Advanced nodes remain locked until all underlying dependency modules register as mastered. * **Granular Evidence Artifacts:** Unlocking a skill node requires linking specific project commits, log entries, or practical demonstration records. * **Dynamic Recalibration:** Skill decay rules periodically require refresher verifications for critical safety or operational competencies. Mapping knowledge through directed acyclic graphs provides clear, undeniable visibility into genuine capability growth. "
+    },
+    {
+      "location": "03-published/primer/prm-1006-local-knowledge-ingestion-and-curriculum-synthesis/",
+      "title": "PRM-1006 - Local Knowledge Ingestion and Curriculum Synthesis",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Local Knowledge Ingestion and Curriculum Synthesis Extracting structured learning paths from sprawling technical documentation and raw reference manuals requires automated syllabus generation. Primer parses local vault indexes to synthesize cohesive study curriculums tailored to specific operational goals. Curriculum Synthesis Invariants * **Automated Map Generation:** Curriculums pull directly from evergreen MOC hubs and central glossary definitions without manual cross-referencing. * **Offline-First Execution:** All parsing and recommendation algorithms execute locally on the operator machine. * **Verifiable Traceability:** Every syllabus module cites exact source document paths and chunk hashes for immediate verification. Automating curriculum creation bridges the gap between raw information storage and actionable mastery. "
+    }
+  ]
+}
+</script>
+<script type="application/json" id="hugo-index">[
+  {
+    "title": "primer",
+    "permalink": "https://garden.alanwoodyard.com/primer",
+    "content": "PRM-1001 - Spaced Repetition Algorithms and FSRS Intervals in Plain Text PRM-1002 - Cloze Deletion and Semantic AST Parsing for Technical Syllabi PRM-1003 - Building Immutable Skill Trees and Prerequisite Graphs PRM-1004 - Spaced Repetition Algorithms for Long-Term Retention PRM-1005 - Hierarchical Skill Trees and Mastery Progression PRM-1006 - Local Knowledge Ingestion and Curriculum Synthesis"
+  },
+  {
+    "title": "PRM-1001 - Spaced Repetition Algorithms and FSRS Intervals in Plain Text",
+    "permalink": "https://garden.alanwoodyard.com/primer/03-published/primer/prm-1001-spaced-repetition-algorithms-and-fsrs-intervals-in-plain-text",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Spaced Repetition Algorithms and FSRS Intervals in Plain Text Acquiring complex technical domains requires moving beyond passive reading into active recall governed by mathematically rigorous review intervals. Storing flashcard states in plain-text markdown allows learners to audit their own cognitive retention curves without relying on closed-source SRS software. FSRS Retention Invariants 1. **Free Spaced Repetition Scheduling:** Intervals compute memory stability and difficulty ratings via transparent decay formulas. 2. **Local Card AST Storage:** Cards maintain state variables ( stability , difficulty , reps , lapses ) inside YAML frontmatter blocks. 3. **Graph-Linked Prerequisite Trees:** Flashcards link directly to foundational MOC nodes, ensuring conceptual dependencies resolve prior to advanced drills. Plain-text spaced repetition ensures lifelong skill retention remains entirely under local control. "
+  },
+  {
+    "title": "PRM-1002 - Cloze Deletion and Semantic AST Parsing for Technical Syllabi",
+    "permalink": "https://garden.alanwoodyard.com/primer/03-published/primer/prm-1002-cloze-deletion-and-semantic-ast-parsing-for-technical-syllabi",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Cloze Deletion and Semantic AST Parsing for Technical Syllabi Constructing durable curriculum syllabi requires embedding testable assertions directly inside reference notes using standardized cloze syntax. Parsers compile these markdown files into interactive flashcard streams on the fly. Cloze Syntax Invariants * **Inline Deletion Markers:** Braced expressions ( ==target concept== ) denote automatic fill-in-the-blank extraction targets during compilation. * **Abstract Syntax Tree Indexing:** The Marlinspike parser indexes all cloze nodes into a local SQLite database for instant retrieval. * **Contextual Transclusion:** Flashcard reviews pull surrounding paragraphs as contextual hints without breaking atomic note boundaries. Embedding active recall mechanisms inside standard notes bridges the gap between reference archiving and active learning. "
+  },
+  {
+    "title": "PRM-1003 - Building Immutable Skill Trees and Prerequisite Graphs",
+    "permalink": "https://garden.alanwoodyard.com/primer/03-published/primer/prm-1003-building-immutable-skill-trees-and-prerequisite-graphs",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-27.* Living revisions and interconnected notes live in the Stax Digital Garden . Building Immutable Skill Trees and Prerequisite Graphs Linear textbook chapters force rigid progression models that ignore individual learner competencies and knowledge gaps. Graph-based skill trees connect atomic concepts via directed acyclic edges, allowing dynamic curriculum routing. Skill Graph Invariants * **Directed Acyclic Edges:** Notes declare explicit prerequisite requirements via incoming wikilinks ( prerequisites: Concept A ). * **Unlock Condition Evaluation:** Advanced topics remain locked until underlying card stability metrics exceed threshold tolerances. * **Personalized Remediation Paths:** Lapsed reviews automatically trigger review queues for foundational prerequisite nodes. Graph-driven education adapts to the learner's actual cognitive state rather than arbitrary chapter boundaries. "
+  },
+  {
+    "title": "PRM-1004 - Spaced Repetition Algorithms for Long-Term Retention",
+    "permalink": "https://garden.alanwoodyard.com/primer/03-published/primer/prm-1004-spaced-repetition-algorithms-for-long-term-retention",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Spaced Repetition Algorithms for Long-Term Retention Default human memory decay curves rapidly erode unreinforced knowledge within days of initial acquisition. Implementing rigorous spaced repetition scheduling—such as modified SM-2 algorithms—transforms ephemeral study sessions into durable, permanent cognitive structures. Repetition Invariants 1. **Interval Scaling:** Review intervals expand exponentially based on user recall rating accuracy. 2. **Deterministic Scheduling:** Due dates calculate locally without relying on cloud synchronization servers or telemetry tracking. 3. **Card Atomicity:** Each learning card isolates a single discrete fact or conceptual invariant to prevent cognitive crowding. Structured review loops ensure high-value technical and operational knowledge remains permanently accessible. "
+  },
+  {
+    "title": "PRM-1005 - Hierarchical Skill Trees and Mastery Progression",
+    "permalink": "https://garden.alanwoodyard.com/primer/03-published/primer/prm-1005-hierarchical-skill-trees-and-mastery-progression",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Hierarchical Skill Trees and Mastery Progression Linear task lists fail to represent complex skill acquisition paths where foundational competencies are strict prerequisites for advanced operational capabilities. Hierarchical skill trees map dependencies visually and logically across multi-disciplinary domains. Skill Tree Invariants * **Strict Prerequisite Locking:** Advanced nodes remain locked until all underlying dependency modules register as mastered. * **Granular Evidence Artifacts:** Unlocking a skill node requires linking specific project commits, log entries, or practical demonstration records. * **Dynamic Recalibration:** Skill decay rules periodically require refresher verifications for critical safety or operational competencies. Mapping knowledge through directed acyclic graphs provides clear, undeniable visibility into genuine capability growth. "
+  },
+  {
+    "title": "PRM-1006 - Local Knowledge Ingestion and Curriculum Synthesis",
+    "permalink": "https://garden.alanwoodyard.com/primer/03-published/primer/prm-1006-local-knowledge-ingestion-and-curriculum-synthesis",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Local Knowledge Ingestion and Curriculum Synthesis Extracting structured learning paths from sprawling technical documentation and raw reference manuals requires automated syllabus generation. Primer parses local vault indexes to synthesize cohesive study curriculums tailored to specific operational goals. Curriculum Synthesis Invariants * **Automated Map Generation:** Curriculums pull directly from evergreen MOC hubs and central glossary definitions without manual cross-referencing. * **Offline-First Execution:** All parsing and recommendation algorithms execute locally on the operator machine. * **Verifiable Traceability:** Every syllabus module cites exact source document paths and chunk hashes for immediate verification. Automating curriculum creation bridges the gap between raw information storage and actionable mastery. "
+  }
+]
+</script>
+
+</head>
+<body data-site-root="../../../">
+<form class="search" role="search">
+<label for="garden-search">Search</label>
+<input id="garden-search" type="search" name="q" autocomplete="off">
+<ul id="garden-search-results"></ul>
+</form>
+<article data-path="03 Published/primer/PRM-1003 - Building Immutable Skill Trees and Prerequisite Graphs.md">
+<div class="public">
+<p>&gt; **Living Document Notice** &gt; *Staged 2026-09-27.* Living revisions and interconnected notes live in the <a href="https://garden.bosunpkm.com/03-Published/primer/building-immutable-skill-trees-and-prerequisite-graphs">Stax Digital Garden</a>.</p>
+<h1>Building Immutable Skill Trees and Prerequisite Graphs</h1>
+<p>Linear textbook chapters force rigid progression models that ignore individual learner competencies and knowledge gaps. Graph-based skill trees connect atomic concepts via directed acyclic edges, allowing dynamic curriculum routing.</p>
+<h3>Skill Graph Invariants</h3>
+<p>* **Directed Acyclic Edges:** Notes declare explicit prerequisite requirements via incoming wikilinks (<code>prerequisites: &#91;&#91;Concept A&#93;&#93;</code>). * **Unlock Condition Evaluation:** Advanced topics remain locked until underlying card stability metrics exceed threshold tolerances. * **Personalized Remediation Paths:** Lapsed reviews automatically trigger review queues for foundational prerequisite nodes.</p>
+<p>Graph-driven education adapts to the learner's actual cognitive state rather than arbitrary chapter boundaries.</p>
+</div>
+<section class="backlinks" data-cut="below">
+<details>
+<summary>Backlinks</summary>
+* **Directus Target**: primer-blog
+* **Garden Source Reference**: [[MOC - Primer Learning Systems]], [[MOC - Bosun PKM Engine]], [[TRC-1002 - Bounded Execution Contexts]]
+</details>
+</section>
+</article>
+</body>
+</html>

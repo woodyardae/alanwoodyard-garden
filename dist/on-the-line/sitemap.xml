@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://garden.alanwoodyard.com/on-the-line</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1001-the-operational-watch-log</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1002-zero-downtime-daemon-handoffs-via-systemd-socket-activation</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1003-deterministic-backpressure-with-token-bucket-shaper-in-nginx-and-cgroups</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1004-idempotent-disaster-recovery-drills-with-btrfs-snapshot-trees</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1005-structured-incident-postmortems-without-blame-or-retrospective-fiction</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1006-kernel-out-of-memory-guardrails-and-process-priority-tuning</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1007-edge-dns-failover-mechanics-using-bgp-anycast-and-health-checks</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1008-storage-device-degradation-signatures-in-nvme-and-sata-smart-logs</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1009-tls-certificate-revocation-monitoring-via-ocsp-stapling-and-local-probes</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/on-the-line/03-published/on-the-line/otl-1010-subprocess-concurrency-caps-and-thread-starvation-in-python-asynchronous-workers</loc></url>
+</urlset>

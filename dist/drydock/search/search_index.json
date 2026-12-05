@@ -1,0 +1,29 @@
+{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "drydock",
+      "text": "DRY-1001 - Property Maintenance Logs and Sovereign Asset Ledgers DRY-1002 - Deed Archival and Legal Boundary Documentation DRY-1003 - Utility Telemetry Tracking and Consumption Analytics"
+    },
+    {
+      "location": "03-published/drydock/dry-1001-property-maintenance-logs-and-sovereign-asset-ledgers/",
+      "title": "DRY-1001 - Property Maintenance Logs and Sovereign Asset Ledgers",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Property Maintenance Logs and Sovereign Asset Ledgers Managing real property and heavy physical infrastructure requires systematic tracking of maintenance schedules, warranty periods, and capital repairs. Drydock structures property documentation as durable plain-text catalog dossiers. Maintenance Invariants 1. **Durable Asset Records:** Property deeds, appliance manuals, and architectural drawings serialize into structured local markdown files. 2. **Preventative Maintenance Schedules:** Automated reminder hooks flag recurring servicing intervals for critical mechanical systems. 3. **Double-Entry Expense Pairing:** Maintenance outlays link directly into adjacent financial ledgers for complete lifecycle cost accounting. Systematic property logging preserves asset value and eliminates deferred maintenance blind spots. "
+    },
+    {
+      "location": "03-published/drydock/dry-1002-deed-archival-and-legal-boundary-documentation/",
+      "title": "DRY-1002 - Deed Archival and Legal Boundary Documentation",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Deed Archival and Legal Boundary Documentation Real estate holdings involve complex legal encumbrances, survey plats, and title certificates that must remain accessible offline. Drydock maintains an immutable archive of boundary documents and municipal filings. Legal Archival Invariants * **Immutable Document Hash Verification:** Critical deeds and survey plats link to content-addressed storage references to prove document integrity. * **Encrypted Sovereign Backups:** Sensitive title documents store within encrypted local vault containers to protect personal privacy. * **Cross-Entity Relational Mapping:** Property parcels cross-reference municipal tax assessment records and insurance policies via strict URN identifiers. Secure deed archival guarantees complete legal clarity and rapid access to foundational property rights. "
+    },
+    {
+      "location": "03-published/drydock/dry-1003-utility-telemetry-tracking-and-consumption-analytics/",
+      "title": "DRY-1003 - Utility Telemetry Tracking and Consumption Analytics",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Utility Telemetry Tracking and Consumption Analytics Monitoring electricity, water, and gas consumption provides vital insight into operational efficiency and structural integrity. Drydock records periodic utility meter readings and sensor telemetry to track consumption trends over time. Utility Analytics Invariants * **Periodic Meter Logging:** Regular capture of utility meter indices enables automated monthly cost and resource consumption charting. * **Anomaly Spike Detection:** Abnormal consumption jumps trigger automated inspection warnings for potential leaks or equipment faults. * **Environmental Impact Auditing:** Longitudinal resource tracking supports personal sustainability and efficiency goals. Rigorous utility telemetry transforms passive household overhead into actionable operational intelligence. "
+    }
+  ]
+}

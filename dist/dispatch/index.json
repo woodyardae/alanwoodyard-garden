@@ -1,0 +1,22 @@
+[
+  {
+    "title": "dispatch",
+    "permalink": "https://garden.alanwoodyard.com/dispatch",
+    "content": "DSP-1001 - Epistolary Archives and Inbound-Outbound Letter Threads DSP-1002 - Email Archival Standards and Message Thread Normalization DSP-1003 - Postal Postmarks, Transit Routes, and Communication Trails"
+  },
+  {
+    "title": "DSP-1001 - Epistolary Archives and Inbound-Outbound Letter Threads",
+    "permalink": "https://garden.alanwoodyard.com/dispatch/03-published/dispatch/dsp-1001-epistolary-archives-and-inbound-outbound-letter-threads",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Epistolary Archives and Inbound-Outbound Letter Threads Preserving historical correspondence, personal letters, and epistolary exchanges requires structured metadata indexing and chronological thread tracking. Dispatch organizes inbound and outbound letters into durable plain-text Markdown dossiers. Correspondence Invariants 1. **Thread and Participant Metadata:** Letters record explicit sender and recipient rosters, timestamps, and postal postmarks in YAML frontmatter. 2. **Epistolary Chronology:** Message threads serialize into chronological sequences to preserve conversational context across decades. 3. **Content-Addressed Scans:** High-resolution scans of original handwritten letters verify against immutable cryptographic hashes. Structured epistolary archives protect historical correspondence from degradation and loss. "
+  },
+  {
+    "title": "DSP-1002 - Email Archival Standards and Message Thread Normalization",
+    "permalink": "https://garden.alanwoodyard.com/dispatch/03-published/dispatch/dsp-1002-email-archival-standards-and-message-thread-normalization",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Email Archival Standards and Message Thread Normalization Archiving digital communications, email exports, and mailing list dispatches requires robust message parsing and identifier normalization. Dispatch normalizes raw email streams into structured markdown notes. Email Invariants * **RFC 5322 Compliance:** Message headers (From, To, Subject, Date) parse into standard frontmatter fields for reliable querying. * **Multipart Body Sanitization:** HTML and plain-text message bodies convert cleanly into readable Markdown documents. * **Contact Dossier Linking:** Email addresses cross-reference directly with personal CRM contact records in Yeoman. Standardized email archival ensures digital communication history remains searchable and integrated within the personal knowledge base. "
+  },
+  {
+    "title": "DSP-1003 - Postal Postmarks, Transit Routes, and Communication Trails",
+    "permalink": "https://garden.alanwoodyard.com/dispatch/03-published/dispatch/dsp-1003-postal-postmarks-transit-routes-and-communication-trails",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Postal Postmarks, Transit Routes, and Communication Trails Tracking the physical journey of historical mail—including postal postmarks, transit hubs, and routing stamps—reveals the geographic context of correspondence. Dispatch maps postal transit trails across geographic coordinates. Postal Invariants * **Postmark Temporal Extraction:** Stamped mailing dates and arrival timestamps calibrate the exact transit duration of letters. * **Geographic Route Mapping:** Postal waypoints connect to Traverse spatial datasets to visualize historical communication paths. * **Envelope Artifact Sinks:** Front and back envelope scans link directly to the primary letter transcription note. Postal transit trail mapping bridges epistolary history with spatial geography. "
+  }
+]

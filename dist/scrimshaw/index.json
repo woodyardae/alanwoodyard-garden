@@ -1,0 +1,22 @@
+[
+  {
+    "title": "scrimshaw",
+    "permalink": "https://garden.alanwoodyard.com/scrimshaw",
+    "content": "SCR-1001 - CAD Model Archival and Content-Addressed Geometry Sinks SCR-1002 - G-Code Toolpath Generation and CNC Milling Tolerances SCR-1003 - Additive Manufacturing Profiles and FDM Resin Slicing"
+  },
+  {
+    "title": "SCR-1001 - CAD Model Archival and Content-Addressed Geometry Sinks",
+    "permalink": "https://garden.alanwoodyard.com/scrimshaw/03-published/scrimshaw/scr-1001-cad-model-archival-and-content-addressed-geometry-sinks",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . CAD Model Archival and Content-Addressed Geometry Sinks Fabricating physical hardware and mechanical assemblies requires version-controlled 3D models and CAD blueprints. Scrimshaw catalogs design files (STEP, IGES, STL, F3D) using content-addressed cryptographic hashing to ensure absolute geometric permanence. Geometry Invariants 1. **Content-Addressed File Sinks:** 3D solid models and meshes verify against immutable SHA-256 CAS hashes ( urn:cas:sha256:... ) on disk. 2. **Model Format Declarations:** Frontmatter metadata explicitly declares native CAD source formats and target manufacturing processes. 3. **Traceable Revision History:** Geometric modifications link directly to engineering notes and fabrication work orders. Content-addressed CAD archival guarantees that physical parts can always be reproduced from exact digital geometry. "
+  },
+  {
+    "title": "SCR-1002 - G-Code Toolpath Generation and CNC Milling Tolerances",
+    "permalink": "https://garden.alanwoodyard.com/scrimshaw/03-published/scrimshaw/scr-1002-g-code-toolpath-generation-and-cnc-milling-tolerances",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . G-Code Toolpath Generation and CNC Milling Tolerances Translating 3D solid models into precision physical parts via CNC milling or lathe turning demands strict G-code profile management and tight tolerance definitions. Scrimshaw tracks CAM toolpaths and machining parameters alongside raw stock material specs. Machining Invariants * **CAM Toolpath Versioning:** Machine instructions and G-code files serialize into content-addressed references for repeatable workshop runs. * **Stock Material Specification:** Exact alloy grades (e.g., 6061-T6 aluminum, Delrin, marine bronze) anchor in structured frontmatter. * **Precision Tolerance Standards:** Dimensional tolerances (e.g., ±0.025 mm) document required machine calibration thresholds. Rigorous G-code and tolerance tracking eliminates costly shop errors during metal and plastic fabrication. "
+  },
+  {
+    "title": "SCR-1003 - Additive Manufacturing Profiles and FDM Resin Slicing",
+    "permalink": "https://garden.alanwoodyard.com/scrimshaw/03-published/scrimshaw/scr-1003-additive-manufacturing-profiles-and-fdm-resin-slicing",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Additive Manufacturing Profiles and FDM Resin Slicing Additive manufacturing via FDM and SLA 3D printing relies on optimized slicer profiles, layer heights, infill percentages, and thermal calibration settings. Scrimshaw catalogs printing parameters to ensure consistent structural integrity in printed components. Printing Invariants * **Slicer Profile Reproducibility:** Print profiles document layer resolutions, nozzle temperatures, and retraction settings for every build. * **Resin and Filament Catalogs:** Consumable printing materials link to manufacturer datasheets and drying requirements. * **Post-Processing Guidelines:** UV curing times, support removal steps, and annealing instructions record directly within fabrication notes. Standardized additive manufacturing profiles ensure reliable, repeatable prototyping and end-use part production. "
+  }
+]

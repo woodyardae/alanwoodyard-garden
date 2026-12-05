@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://garden.alanwoodyard.com/harbor</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1001-ditching-the-full-stack-ssr-monolith</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1002-multi-tenancy-via-host-header-routing</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1003-mastering-edge-cache-headers</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1004-separating-public-renderers-from-headless-cms-backends</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1005-zero-javascript-semantic-html</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1006-generating-spec-compliant-rss-2-0-feeds</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1007-the-ingestion-pipeline-from-vault-to-edge</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1008-handling-traffic-surges-on-constrained-vps-nodes</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1009-when-dynamic-edge-rendering-hits-the-wall</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/har-1010-the-harbor-renderer-roadmap</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/hrb-1001-web-publishing-pipelines-and-static-site-compilation</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/hrb-1002-asset-bundling-minification-and-performance-optimization</loc></url>
+  <url><loc>https://garden.alanwoodyard.com/harbor/03-published/harbor/hrb-1003-server-deployment-nodes-tarball-transfers-and-remote-handshakes</loc></url>
+</urlset>

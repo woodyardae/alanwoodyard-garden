@@ -1,0 +1,29 @@
+{
+  "config": {
+    "lang": ["en"],
+    "separator": "[\\s\\-]+",
+    "pipeline": ["stemmer"]
+  },
+  "docs": [
+    {
+      "location": "",
+      "title": "pratique",
+      "text": "PRQ-1001 - Dual-Track Clinical Telemetry and Parquet Storage Sinks PRQ-1002 - HL7 FHIR JSON Interoperability for Sovereign Medical Records PRQ-1003 - Continuous Vitals Monitoring and Anomaly Alert Thresholds"
+    },
+    {
+      "location": "03-published/pratique/prq-1001-dual-track-clinical-telemetry-and-parquet-storage-sinks/",
+      "title": "PRQ-1001 - Dual-Track Clinical Telemetry and Parquet Storage Sinks",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Dual-Track Clinical Telemetry and Parquet Storage Sinks High-frequency biometric telemetry from wearable sensors generates massive time-series datasets that quickly bloat plain-text vault files. Pratique implements a dual-track architecture, pairing human-readable Markdown clinical notes with partitioned columnar Parquet sinks. Telemetry Invariants 1. **Clean Frontmatter Summaries:** Markdown notes store qualitative clinical observations, diagnostic summaries, and statistical rollups (resting heart rate, HRV RMSSD). 2. **Columnar Partitioning:** High-frequency raw sensor streams serialize into partitioned Parquet files ( telemetry/pratique/ ) for lightning-fast analytical queries. 3. **Local In-Process Analysis:** Analytical queries run locally via DuckDB without external cloud health API dependencies. Dual-track telemetry preserves long-term note readability while maintaining full access to raw high-resolution sensor data. "
+    },
+    {
+      "location": "03-published/pratique/prq-1002-hl7-fhir-json-interoperability-for-sovereign-medical-records/",
+      "title": "PRQ-1002 - HL7 FHIR JSON Interoperability for Sovereign Medical Records",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . HL7 FHIR JSON Interoperability for Sovereign Medical Records Medical data locked inside proprietary patient portals denies individuals true ownership of their health history. Structuring clinical observations around HL7 FHIR JSON resource models ensures universal system interoperability. FHIR Interop Invariants * **Standardized Resource Mapping:** Observations, diagnostic reports, and clinical conditions map directly to official FHIR resource schemas. * **LOINC Coding Standards:** Laboratory biomarkers and vital signs incorporate canonical LOINC identifiers for unambiguous cross-system referencing. * **Sovereign Archiving:** Encrypted local backups ensure medical history remains permanently accessible regardless of healthcare provider software changes. FHIR-aligned local records give operators complete autonomy over their personal health archives. "
+    },
+    {
+      "location": "03-published/pratique/prq-1003-continuous-vitals-monitoring-and-anomaly-alert-thresholds/",
+      "title": "PRQ-1003 - Continuous Vitals Monitoring and Anomaly Alert Thresholds",
+      "text": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Continuous Vitals Monitoring and Anomaly Alert Thresholds Continuous physiological monitoring requires automated threshold evaluation to detect acute recovery deficits or systemic fatigue early. Pratique analyzes continuous heart rate variability and resting vitals streams against personalized baseline models. Monitoring Invariants * **Baseline Deviation Tracking:** Statistical anomaly detection flags multi-day excursions outside standard autonomic recovery intervals. * **Zero-Telemetry Leaks:** All sensor parsing and threshold evaluations execute offline on local hardware nodes. * **Cross-Realm Correlation:** Health anomalies correlate automatically against daily log entries and training loads in adjacent realms. Automated vitals monitoring provides early, actionable insight into physical recovery and operational readiness. "
+    }
+  ]
+}

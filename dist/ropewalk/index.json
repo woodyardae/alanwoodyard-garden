@@ -1,0 +1,22 @@
+[
+  {
+    "title": "ropewalk",
+    "permalink": "https://garden.alanwoodyard.com/ropewalk",
+    "content": "RPW-1001 - Multi-Repo Software Orchestration and Bare Git Workflows RPW-1002 - Shell Toolchain Synchronization and Environment Variables RPW-1003 - Container Harnesses and Zero-Dependency Automation Scripts"
+  },
+  {
+    "title": "RPW-1001 - Multi-Repo Software Orchestration and Bare Git Workflows",
+    "permalink": "https://garden.alanwoodyard.com/ropewalk/03-published/ropewalk/rpw-1001-multi-repo-software-orchestration-and-bare-git-workflows",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Multi-Repo Software Orchestration and Bare Git Workflows Managing distributed software projects and local utility repositories across multiple machines requires declarative linkage and clean version control workflows. Ropewalk structures software project linkages and system dotfiles around bare Git repository topologies and declarative symlink targets. Orchestration Invariants 1. **Declarative Symlink Mapping:** Configuration files and shell scripts map directly from central repository stores to home directory targets ( ~/.config ). 2. **Bare Repository Isolation:** System dotfiles track cleanly inside bare Git repositories without cluttering working trees. 3. **Cross-Platform Host Profiles:** Environment manifests adapt dynamically across Linux, macOS, and Windows workstation environments. Declarative repository orchestration ensures consistent developer tooling and rapid workstation provisioning. "
+  },
+  {
+    "title": "RPW-1002 - Shell Toolchain Synchronization and Environment Variables",
+    "permalink": "https://garden.alanwoodyard.com/ropewalk/03-published/ropewalk/rpw-1002-shell-toolchain-synchronization-and-environment-variables",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Shell Toolchain Synchronization and Environment Variables POSIX shell environments, terminal emulators, and development CLI tools demand rigorous configuration management to maintain parity across machines. Ropewalk catalogs shell toolchain dependencies, prompt themes, and environment variable profiles. Toolchain Invariants * **POSIX Compliance:** Shell scripts and initialization hooks adhere strictly to portable POSIX standards to avoid shell-specific regressions. * **Environment Variable Partitioning:** Secrets, API tokens, and local path variables isolate securely outside public dotfile repositories. * **CLI Utility Versioning:** Core developer command-line tools lock to verified binary versions for reproducible execution. Standardized shell toolchain synchronization eliminates environment drift between local workstations and remote servers. "
+  },
+  {
+    "title": "RPW-1003 - Container Harnesses and Zero-Dependency Automation Scripts",
+    "permalink": "https://garden.alanwoodyard.com/ropewalk/03-published/ropewalk/rpw-1003-container-harnesses-and-zero-dependency-automation-scripts",
+    "content": "\u003e **Living Document Notice** \u003e *Staged 2026-09-28.* Living revisions and interconnected notes live in the Bosun PKM Garden . Container Harnesses and Zero-Dependency Automation Scripts Executing autonomous coding agents and local maintenance scripts safely requires strict sandbox containment and zero runtime dependencies. Ropewalk integrates lightweight Python and shell runners for zero-socket local automation. Automation Invariants * **Zero Runtime Dependencies:** Automation runners rely exclusively on Python standard libraries and native shell utilities to eliminate dependency bloat. * **Strict Execution Boundaries:** Task scripts operate within explicit directory write bounds to prevent unintended file modifications. * **Deterministic Verification Gates:** Automation pipelines enforce automated test suites and structured pass/fail verdicts before deployment. Zero-dependency automation scripts guarantee reliable, verifiable system maintenance and agent containment. "
+  }
+]
