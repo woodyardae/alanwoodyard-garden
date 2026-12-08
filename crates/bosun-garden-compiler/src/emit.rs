@@ -9,13 +9,35 @@ const BACKLINK_CLOSE: &str = "</section>";
 const SEARCH_SLOT_OPEN: &str = "<script type=\"application/json\" id=\"search-index\">";
 
 /// Baseline rules inlined in every page and copied to `assets/stylesheets/main.css`.
+///
+/// Custom properties use the Alan Woodyard brand hex values: paper `#F5F3EC`,
+/// ground `#080B0E`, surface `#0B0F17`, slate `#304C64`, teal `#26788E`,
+/// rust `#E2480C`, chalk `#F8FAFC`, blueprint `#0A3D5C`.
 pub(crate) const BASELINE_CSS: &str = "\
-body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fff; }\n\
-a { color: #0b57d0; }\n\
-code, pre { font-family: ui-monospace, monospace; }\n\
-pre { overflow: auto; padding: 0.75rem; background: #f4f4f4; }\n\
+:root {\n\
+  --color-paper: #F5F3EC;\n\
+  --color-ink: #080B0E;\n\
+  --color-ground: #080B0E;\n\
+  --color-surface: #0B0F17;\n\
+  --color-obsidian: #05070A;\n\
+  --color-prussian: #07121B;\n\
+  --color-slate: #304C64;\n\
+  --color-teal: #26788E;\n\
+  --color-rust: #E2480C;\n\
+  --color-mahogany: #631B08;\n\
+  --color-chalk: #F8FAFC;\n\
+  --color-blueprint: #0A3D5C;\n\
+  --font-serif: \"Newsreader\", Georgia, serif;\n\
+  --font-display: \"Martian Grotesk\", \"Inter Variable\", system-ui, sans-serif;\n\
+  --font-mono: \"JetBrains Mono\", ui-monospace, monospace;\n\
+}\n\
+body { font-family: var(--font-serif); line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: var(--color-ink); background: var(--color-paper); }\n\
+a { color: var(--color-blueprint); }\n\
+h1, h2, h3 { font-family: var(--font-display); color: var(--color-ground); }\n\
+code, pre { font-family: var(--font-mono); }\n\
+pre { overflow: auto; padding: 0.75rem; background: var(--color-chalk); color: var(--color-surface); }\n\
 .search { margin: 0 0 1.5rem; }\n\
-.backlinks { margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }\n\
+.backlinks { margin-top: 2rem; border-top: 1px solid var(--color-slate); padding-top: 0.5rem; }\n\
 .backlinks summary { cursor: pointer; }\n\
 ";
 

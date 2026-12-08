@@ -97,22 +97,22 @@ const rootHtml = `<!DOCTYPE html>
   <title>GARDEN // garden.alanwoodyard.com</title>
   <script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script>
   <style>
-    :root { --bg: #09090b; --card-bg: #121215; --border: #27272a; --text: #d4d4d8; --muted: #71717a; --accent: #22c55e; --font-mono: ui-monospace, "Cascadia Code", monospace; }
+    :root { --color-ground: #080B0E; --color-surface: #0B0F17; --color-prussian: #07121B; --color-slate: #304C64; --color-chalk: #F8FAFC; --color-paper: #F5F3EC; --color-teal: #26788E; --color-rust: #E2480C; --font-display: "Martian Grotesk", "Inter Variable", system-ui, sans-serif; --font-mono: "Departure Mono", "JetBrains Mono", ui-monospace, monospace; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; padding: 32px 24px; }
+    body { background: var(--color-ground); color: var(--color-chalk); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; padding: 32px 24px; }
     .wrapper { max-width: 960px; margin: 0 auto; }
-    header { border: 1px solid var(--border); padding: 16px 20px; margin-bottom: 24px; background: var(--card-bg); }
-    .meta-line { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 8px; }
-    h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.05em; color: #fafafa; }
-    .subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    header { border: 1px solid var(--color-slate); padding: 16px 20px; margin-bottom: 24px; background: var(--color-surface); }
+    .meta-line { display: flex; justify-content: space-between; color: var(--color-paper); font-size: 11px; margin-bottom: 8px; }
+    h1 { font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.05em; color: var(--color-chalk); }
+    .subtitle { color: var(--color-paper); font-size: 12px; margin-top: 4px; }
     .tenant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-    .tenant-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--border); text-decoration: none; color: var(--text); }
-    .tenant-row:hover { border-color: #52525b; background: #18181b; }
-    .tenant-slug { font-weight: 600; color: #f4f4f5; }
-    .tenant-count { font-size: 11px; color: var(--muted); }
-    .tenant-status { font-size: 10px; color: var(--accent); border: 1px solid rgba(34, 197, 94, 0.25); padding: 2px 6px; }
-    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
-    footer a { color: var(--text); text-decoration: none; }
+    .tenant-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--color-surface); border: 1px solid var(--color-slate); text-decoration: none; color: var(--color-chalk); }
+    .tenant-row:hover { border-color: var(--color-teal); background: var(--color-prussian); }
+    .tenant-slug { font-weight: 600; color: var(--color-chalk); }
+    .tenant-count { font-size: 11px; color: var(--color-paper); }
+    .tenant-status { font-size: 10px; color: var(--color-rust); border: 1px solid var(--color-rust); padding: 2px 6px; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--color-slate); display: flex; justify-content: space-between; color: var(--color-paper); font-size: 11px; }
+    footer a { color: var(--color-teal); text-decoration: none; }
   </style>
 </head>
 <body>
@@ -129,7 +129,7 @@ const rootHtml = `<!DOCTYPE html>
 </html>`;
 fs.writeFileSync(path.join(distDir, "index.html"), rootHtml, "utf8");
 
-const notFoundHtml = `<!DOCTYPE html><html><head><title>404</title><script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script><style>body{background:#09090b;color:#71717a;font-family:ui-monospace,monospace;font-size:13px;padding:48px;}a{color:#22c55e;text-decoration:none;}</style></head><body><p>404. This note is not routed.</p><p style="margin-top:8px;"><a href="/">Return to the garden index</a></p><p>Alan Woodyard</p></body></html>`;
+const notFoundHtml = `<!DOCTYPE html><html><head><title>404</title><script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script><style>:root{--color-ground:#080B0E;--color-paper:#F5F3EC;--color-teal:#26788E;--font-mono:"Departure Mono","JetBrains Mono",ui-monospace,monospace;}body{background:var(--color-ground);color:var(--color-paper);font-family:var(--font-mono);font-size:13px;padding:48px;}a{color:var(--color-teal);text-decoration:none;}</style></head><body><p>404. This note is not routed.</p><p style="margin-top:8px;"><a href="/">Return to the garden index</a></p><p>Alan Woodyard</p></body></html>`;
 fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
 
 const headers = `/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n`;
