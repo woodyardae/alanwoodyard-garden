@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Digital Garden</title>
+  <desc id="ogDesc">Notes compiled for the garden fleet by bosun-garden. Alan Woodyard.</desc>
+  <style>
+    svg {
+      --color-ground: #080B0E;
+      --color-paper: #F5F3EC;
+      --color-slate: #304C64;
+      --color-teal: #26788E;
+      --color-rust: #E2480C;
+      --font-display: "Martian Grotesk", "Inter Variable", system-ui, sans-serif;
+      --font-mono: "Departure Mono", "JetBrains Mono", ui-monospace, monospace;
+    }
+    .ground { fill: var(--color-ground); }
+    .paper { fill: var(--color-paper); }
+    .slate { fill: var(--color-slate); }
+    .slate-line { fill: none; stroke: var(--color-slate); }
+    .teal { fill: var(--color-teal); }
+    .rust { fill: var(--color-rust); }
+    .display { font-family: var(--font-display); }
+    .mono { font-family: var(--font-mono); }
+  </style>
+  <rect class="ground" width="1200" height="630"/>
+  <rect class="slate-line" x="48" y="48" width="1104" height="534" stroke-width="2"/>
+  <rect class="rust" x="48" y="48" width="8" height="534"/>
+  <text class="mono paper" x="88" y="112" font-size="18" letter-spacing="4">GARDEN</text>
+  <text class="mono teal" x="1112" y="112" font-size="18" text-anchor="end">garden.alanwoodyard.com</text>
+  <rect class="slate" x="88" y="136" width="1024" height="1"/>
+  <text class="display paper" x="88" y="292" font-size="84" font-weight="600">Digital Garden</text>
+  <text class="mono paper" x="88" y="356" font-size="26">Notes compiled for the garden fleet by bosun-garden.</text>
+  <rect class="teal" x="88" y="396" width="96" height="6"/>
+  <text class="mono rust" x="88" y="508" font-size="20" letter-spacing="3">ALAN WOODYARD</text>
+  <text class="mono teal" x="1112" y="508" font-size="18" text-anchor="end" letter-spacing="2">ACTIVE</text>
+</svg>
