@@ -78,9 +78,9 @@ const elapsed = ((Date.now() - start) / 1000).toFixed(2);
 console.log(`\nCompilation completed: ${compiledCount} tenants built, ${skippedCount} skipped/failed in ${elapsed}s.`);
 
 console.log(">>> [3/4] Generating root index and edge security headers...");
-const ogSource = path.join(repoRoot, "public", "og-image.svg");
-fs.copyFileSync(ogSource, path.join(distDir, "og-image.svg"));
-console.log("    Copied public/og-image.svg to dist/og-image.svg");
+const ogSource = path.join(repoRoot, "public", "og-image.png");
+fs.copyFileSync(ogSource, path.join(distDir, "og-image.png"));
+console.log("    Copied public/og-image.png to dist/og-image.png");
 const tenantDirs = fs.readdirSync(distDir, { withFileTypes: true })
   .filter(d => d.isDirectory() && !d.name.startsWith("_") && !isMeridianTenant(d.name))
   .sort((a, b) => a.name.localeCompare(b.name));
@@ -101,10 +101,12 @@ const rootHtml = `<!DOCTYPE html>
   <meta name="description" content="Notes compiled for the garden fleet by bosun-garden.">
   <meta property="og:title" content="GARDEN // garden.alanwoodyard.com">
   <meta property="og:description" content="Notes compiled for the garden fleet by bosun-garden.">
-  <meta property="og:image" content="https://garden.alanwoodyard.com/og-image.svg">
+  <meta property="og:image" content="https://garden.alanwoodyard.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://garden.alanwoodyard.com/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://garden.alanwoodyard.com/og-image.svg">
+  <meta name="twitter:image" content="https://garden.alanwoodyard.com/og-image.png">
   <title>GARDEN // garden.alanwoodyard.com</title>
   <script defer src="/stats/script.js" data-website-id="4e8e2720-662b-4cda-bdb7-146bcbbf3922" data-host-url="/stats" onerror="this.onerror=null;var s=document.createElement('script');s.defer=true;s.src='https://analytics.alanwoodyard.com/script.js';s.setAttribute('data-website-id','4e8e2720-662b-4cda-bdb7-146bcbbf3922');document.head.appendChild(s);"></script>
   <style>
