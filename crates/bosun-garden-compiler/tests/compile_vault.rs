@@ -435,6 +435,37 @@ fn skips_malformed_and_missing_frontmatter_and_emits_warnings() {
 }
 
 #[test]
+fn emit_replaces_a_leftover_file_on_a_directory_url_path() {
+    let scratch = Scratch::new("slug-file");
+    scratch.write(
+        "hello.md",
+        "---\nblog: \"acme\"\ntitle: Hello\n---\n\nHello page.\n",
+    );
+    let dist = scratch.0.join("dist");
+    let blocked = dist.join("acme").join("hello");
+    fs::create_dir_all(blocked.parent().unwrap()).unwrap();
+    fs::write(&blocked, "legacy slug file").unwrap();
+    assert!(blocked.is_file());
+
+    let sites = emit_tenant_sites(
+        &scratch.0,
+        "blog",
+        "https://garden.example",
+        &dist,
+        Some("acme"),
+        |_| {},
+    )
+    .unwrap();
+
+    assert_eq!(sites.len(), 1);
+    let hello = dist.join("acme").join("hello").join("index.html");
+    assert!(hello.is_file());
+    let html = fs::read_to_string(&hello).unwrap();
+    assert!(html.contains("Hello page."));
+    assert!(!blocked.is_file());
+}
+
+#[test]
 fn fails_when_matching_tenant_notes_collide() {
     let scratch = Scratch::new("collision");
     scratch.write(

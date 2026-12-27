@@ -268,7 +268,7 @@ where
     for (page, rel) in &planned {
         let bundled = bundle_page(&page.html, rel, &search_json, &hugo_json)?;
         let path = push_rel(&output_dir, rel);
-        write_file(&path, bundled.as_bytes())?;
+        write_file(&output_dir, &path, bundled.as_bytes())?;
         report(BuildEvent::Page {
             tenant: tenant.to_string(),
             source: page.relative_path.clone(),
@@ -284,7 +284,11 @@ where
     if !has_home {
         let home = emit_page("index.html", tenant, &home_markdown(tenant, &docs), "")?;
         let bundled = bundle_page(&home, "index.html", &search_json, &hugo_json)?;
-        write_file(&output_dir.join("index.html"), bundled.as_bytes())?;
+        write_file(
+            &output_dir,
+            &output_dir.join("index.html"),
+            bundled.as_bytes(),
+        )?;
     }
     let not_found = emit_page(
         "404.html",
@@ -293,8 +297,13 @@ where
         "",
     )?;
     let bundled = bundle_page(&not_found, "404.html", &search_json, &hugo_json)?;
-    write_file(&output_dir.join("404.html"), bundled.as_bytes())?;
     write_file(
+        &output_dir,
+        &output_dir.join("404.html"),
+        bundled.as_bytes(),
+    )?;
+    write_file(
+        &output_dir,
         &output_dir
             .join("assets")
             .join("stylesheets")
@@ -302,6 +311,7 @@ where
         BASELINE_CSS.as_bytes(),
     )?;
     write_file(
+        &output_dir,
         &output_dir
             .join("assets")
             .join("javascripts")
@@ -309,11 +319,20 @@ where
         SEARCH_JS.as_bytes(),
     )?;
     write_file(
+        &output_dir,
         &output_dir.join("search").join("search_index.json"),
         search_json.as_bytes(),
     )?;
-    write_file(&output_dir.join("index.json"), hugo_json.as_bytes())?;
-    write_file(&output_dir.join("sitemap.xml"), sitemap(&docs).as_bytes())?;
+    write_file(
+        &output_dir,
+        &output_dir.join("index.json"),
+        hugo_json.as_bytes(),
+    )?;
+    write_file(
+        &output_dir,
+        &output_dir.join("sitemap.xml"),
+        sitemap(&docs).as_bytes(),
+    )?;
 
     report(BuildEvent::Finished {
         tenant: tenant.to_string(),
@@ -407,17 +426,51 @@ fn push_rel(base: &Path, rel: &str) -> PathBuf {
     path
 }
 
-fn write_file(path: &Path, bytes: &[u8]) -> Result<(), CompileError> {
+fn write_file(output_dir: &Path, path: &Path, bytes: &[u8]) -> Result<(), CompileError> {
     if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent).map_err(|source| CompileError::Io {
-            path: parent.to_path_buf(),
-            source,
-        })?;
+        prepare_output_dir(output_dir, parent)?;
     }
-    fs::write(path, bytes).map_err(|source| CompileError::Io {
+    if path.is_dir() {
+        fs::remove_dir_all(path).map_err(|source| write_error(path, source))?;
+    }
+    fs::write(path, bytes).map_err(|source| write_error(path, source))
+}
+
+/// Make `dir` a directory under the tenant output root.
+///
+/// A leftover file on a pretty-URL path, such as `{slug}` from an older emit,
+/// blocks `create_dir_all` for `{slug}/index.html`. Replace that file, and any
+/// other blocking file between `output_dir` and `dir`, so a rebuild can write
+/// the directory URL.
+fn prepare_output_dir(output_dir: &Path, dir: &Path) -> Result<(), CompileError> {
+    let mut cursor = Some(dir);
+    while let Some(current) = cursor {
+        if current.is_file() {
+            if current == output_dir || current.starts_with(output_dir) {
+                fs::remove_file(current).map_err(|source| write_error(current, source))?;
+            } else {
+                return Err(write_error(
+                    current,
+                    std::io::Error::new(
+                        std::io::ErrorKind::AlreadyExists,
+                        "output path component is a file",
+                    ),
+                ));
+            }
+        }
+        if current == output_dir {
+            break;
+        }
+        cursor = current.parent();
+    }
+    fs::create_dir_all(dir).map_err(|source| write_error(dir, source))
+}
+
+fn write_error(path: &Path, source: std::io::Error) -> CompileError {
+    CompileError::Write {
         path: path.to_path_buf(),
         source,
-    })
+    }
 }
 
 fn html_title(html: &str) -> String {

@@ -46,6 +46,12 @@ pub enum CompileError {
         #[source]
         source: std::io::Error,
     },
+    #[error("failed to write {path}")]
+    Write {
+        path: PathBuf,
+        #[source]
+        source: std::io::Error,
+    },
     #[error("markdown file is not valid UTF-8: {path}")]
     Utf8 { path: PathBuf },
     #[error("frontmatter in {path} is not YAML 1.2: {message}")]
@@ -76,7 +82,7 @@ impl CompileError {
     /// Stable diagnostic code for JSON telemetry and Bosun Studio.
     pub fn code(&self) -> &'static str {
         match self {
-            Self::Io { .. } => "io",
+            Self::Io { .. } | Self::Write { .. } => "io",
             Self::Utf8 { .. } => "utf8",
             Self::Frontmatter { .. } => "frontmatter",
             Self::LossyCst { .. } => "lossy_cst",
@@ -94,6 +100,7 @@ impl CompileError {
     pub fn diagnostic_path(&self) -> Option<String> {
         match self {
             Self::Io { path, .. }
+            | Self::Write { path, .. }
             | Self::Utf8 { path }
             | Self::Frontmatter { path, .. }
             | Self::LossyCst { path } => Some(path.display().to_string()),
@@ -247,6 +254,15 @@ fn tenant_slug(path: &Path, domain: &str) -> Result<Option<String>, CompileError
 }
 
 fn read_markdown(path: &Path) -> Result<String, CompileError> {
+    if !path.is_file() {
+        return Err(CompileError::Io {
+            path: path.to_path_buf(),
+            source: std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "markdown path is not a file",
+            ),
+        });
+    }
     let bytes = fs::read(path).map_err(|source| CompileError::Io {
         path: path.to_path_buf(),
         source,
